@@ -1,0 +1,89 @@
+{
+  "conclusion": "failure",
+  "databaseId": 46198691710,
+  "event": "workflow_dispatch",
+  "headSha": "ed8b3ed7d1295b2ec7a250b44daa5d31d6b3db91",
+  "jobs": [
+    {
+      "completedAt": "2026-11-28T22:51:09Z",
+      "conclusion": "failure",
+      "databaseId": 141145670589,
+      "name": "release",
+      "startedAt": "2026-11-28T22:51:05Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "failure",
+          "name": "Require local judge perimeter (fail closed before agent calls)",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Prepare pinned dependencies",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Run eval gate (release)",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Upload release report",
+          "number": 6,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 12,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46198691710/job/141145670589"
+    },
+    {
+      "completedAt": "2026-11-28T22:51:09Z",
+      "conclusion": "skipped",
+      "databaseId": 141145671862,
+      "name": "daily",
+      "startedAt": "2026-11-28T22:51:03Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46198691710/job/141145671862"
+    },
+    {
+      "completedAt": "2026-11-28T22:51:09Z",
+      "conclusion": "skipped",
+      "databaseId": 141145699161,
+      "name": "deploy",
+      "startedAt": "2026-11-28T22:51:09Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46198691710/job/141145699161"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46198691710"
+}

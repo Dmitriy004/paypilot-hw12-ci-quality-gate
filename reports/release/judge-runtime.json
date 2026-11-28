@@ -1,0 +1,46 @@
+{
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "ollama_version": "ollama version is 0.40.15",
+  "runtime": {
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "model": "qwen2.5:3b",
+        "size": 2168360795,
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-11-28T23:28:40.672108291Z",
+        "size_vram": 0,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "generate_http_requests": 5,
+  "http_status_lines": [
+    "[GIN] 2026/11/28 - 22:51:39 | 200 |     1m0s |   192.168.144.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/11/28 - 22:53:17 | 200 |   16.88s |   192.168.144.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/11/28 - 22:54:23 | 200 |   14.13s |   192.168.144.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/11/28 - 22:55:56 | 200 |   16.66s |   192.168.144.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/11/28 - 22:58:40 | 200 |    9.58s |   192.168.144.1 | POST     \"/api/generate\""
+  ],
+  "no_external_judge_key_in_eval": true,
+  "protocol": "5 agent runs per case; one judge evaluation of final answer per case; not 5 judge votes",
+  "equivalent_eval_container_key_presence_after_run": {
+    "OPENAI_API_KEY": false,
+    "ANTHROPIC_API_KEY": false,
+    "OPENROUTER_API_KEY": false
+  },
+  "key_probe_note": "Same compose environment checked after the run; values were not printed."
+}

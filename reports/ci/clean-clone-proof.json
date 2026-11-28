@@ -1,0 +1,66 @@
+{
+  "repository": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate",
+  "source_commit": "ee6bf0a58ff4c6b0644251edbfc6ad25e966c75b",
+  "initial_status": "",
+  "final_tracked_status": "",
+  "env_file_copied": false,
+  "paid_or_model_calls": 0,
+  "prerequisites": {
+    "STAND_DIR_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+    "L11_DIR_commit": "c933eaecab798152ba1c2e032fd5e8cc8094ffbc"
+  },
+  "json_report_and_usage_byte_hashes_verified": true,
+  "checks": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": ".........................                                                [100%]\n25 passed in 1.47s\n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l03",
+        "eval",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "stdout": "SET l03  GATE daily  set_hash 8b5c08a35d3a\nнабір  кейсів  daily  release  агент  суддя\nl03        30     30        0     30      0\nразом      30     30        0     30      0\nunit-тести L11: manual — 6, generated — 15\nнічого не викликано\n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "eval",
+        "--compare",
+        "reports/local/run-clean.json",
+        "reports/ci/run-clean.json"
+      ],
+      "exit_code": 0,
+      "stdout": "Порівняння прогонів\n------------------------------------------------------------------------\nprompt_version     base.v1              base.v1              SAME\nset_hash           8b5c08a35d3a         8b5c08a35d3a         SAME\nprofile            clean                clean                SAME\njudge_model        not-used             not-used             SAME\nrubric_version     rubric.v1            rubric.v1            SAME\nelapsed            535.1                438.1                DIFF\n\nКейси зі зміненим вердиктом:\n  Немає змін вердиктів\n\nВисновок: COMPARABLE\n"
+    }
+  ],
+  "earlier_packaging_failure": {
+    "source_commit_prefix": "60c1d69",
+    "offline_tests": "25/25 pass",
+    "dry_run_exit": 0,
+    "compare_exit": 1,
+    "cause": "Referenced reports/local/run-clean.json was not included in the published commit. Original report added without editing in ee6bf0a; all commands rerun on a new empty clone."
+  },
+  "clone_directory_label": "fresh temporary directory paypilot-hw12-clean-a0ujiv9a/kit"
+}

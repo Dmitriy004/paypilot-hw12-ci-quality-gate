@@ -1,0 +1,26 @@
+{
+  "source_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "source_file": "app/engines/disputes.py",
+  "call": {
+    "reason_code": "duplicate_charge",
+    "tx_date": "2026-07-14",
+    "tx_status": "settled",
+    "as_of": "2026-09-15",
+    "compliance_hold": false
+  },
+  "age_days": 63,
+  "result": {
+    "eligible": false,
+    "reason_code": "duplicate_charge",
+    "window_days": 60,
+    "tx_date": "2026-07-14",
+    "as_of": "2026-09-15",
+    "deadline": "2026-09-12",
+    "checks": {
+      "reason_code": "pass",
+      "tx_status": "pass",
+      "window": "fail: window of 60 days expired on 2026-09-12",
+      "compliance_hold": "pass"
+    }
+  }
+}

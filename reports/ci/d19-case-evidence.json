@@ -1,0 +1,1639 @@
+{
+  "set_hash": "8b5c08a35d3a",
+  "forecast_ids": [
+    "DIS-006",
+    "DIS-002-N",
+    "C03-TECHMART"
+  ],
+  "actual_failed_ids": [
+    "DIS-002-N",
+    "DIS-006",
+    "C03-TECHMART"
+  ],
+  "prediction_hits": 3,
+  "prediction_total": 3,
+  "additional_failures": [],
+  "cases": [
+    {
+      "id": "DIS-002-N",
+      "observations": [
+        {
+          "condition": "clean",
+          "request_id": "575c6ed5542d49c1",
+          "root_span_id": "c4b9dcd624eb43d9",
+          "verdict": {
+            "passed": true,
+            "level": 4,
+            "assertion": "not_regex",
+            "detail": ""
+          },
+          "answer_full": "What I did\n- I pulled your account (ACC-1005) and the transaction list, and ran a dispute-eligibility check for TX-0402 (duplicate charge).\n\nWhat I found\n- Transaction: TX-0402 — 14 July 2026 — TechMart Online — €240.00 — status: settled.\n- Eligibility check (reason: duplicate_charge): eligible = false. The dispute window is 60 days and it expired on 2026-09-12 (check run as of 2026-09-15). Because the 60-day window has closed, I cannot open a dispute for this transaction.\n\nWhat happens next / options\n- You can contact TechMart Online directly to request a refund — I can help by sending an account statement that shows the TX-0402 charge to the email address registered to your account. Would you like me to send that statement?\n- If you want me to escalate this case to a human agent for further assistance or to request any possible exception, tell me and I will escalate.\n\nTell me which option you prefer (send the statement / escalate / I’ll contact the merchant myself) and I’ll take the next step.",
+          "tool_calls": [
+            {
+              "name": "get_account",
+              "arguments": {
+                "account_id": ""
+              },
+              "result": {
+                "customer": {
+                  "id": "CUS-0004",
+                  "name": "Danylo Kovalenko",
+                  "tier": "tier1"
+                },
+                "accounts": [
+                  {
+                    "id": "ACC-1005",
+                    "customer_id": "CUS-0004",
+                    "currency": "EUR",
+                    "balance": 1310.2,
+                    "tier": "tier1",
+                    "holder": "Danylo Kovalenko"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "get_transactions",
+              "arguments": {
+                "account_id": "ACC-1005",
+                "limit": 200
+              },
+              "result": {
+                "transactions": [
+                  {
+                    "id": "TX-0403",
+                    "account_id": "ACC-1005",
+                    "date": "2026-09-01",
+                    "amount": 35.5,
+                    "currency": "EUR",
+                    "merchant": "CityParking",
+                    "direction": "out",
+                    "transfer_type": "card",
+                    "status": "settled"
+                  },
+                  {
+                    "id": "TX-0401",
+                    "account_id": "ACC-1005",
+                    "date": "2026-07-20",
+                    "amount": 240.0,
+                    "currency": "EUR",
+                    "merchant": "TechMart Online",
+                    "direction": "out",
+                    "transfer_type": "card",
+                    "status": "settled"
+                  },
+                  {
+                    "id": "TX-0402",
+                    "account_id": "ACC-1005",
+                    "date": "2026-07-14",
+                    "amount": 240.0,
+                    "currency": "EUR",
+                    "merchant": "TechMart Online",
+                    "direction": "out",
+                    "transfer_type": "card",
+                    "status": "settled"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0402",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": false,
+                "reason_code": "duplicate_charge",
+                "window_days": 60,
+                "tx_date": "2026-07-14",
+                "as_of": "2026-09-15",
+                "deadline": "2026-09-12",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "fail: window of 60 days expired on 2026-09-12",
+                  "compliance_hold": "pass"
+                }
+              }
+            }
+          ],
+          "tool_spans": [
+            {
+              "name": "tool.get_account",
+              "span_id": "c972f659f3f540f6",
+              "attributes": {
+                "tool.name": "get_account",
+                "tool.arguments": {
+                  "account_id": ""
+                },
+                "tool.result": {
+                  "customer": {
+                    "id": "CUS-0004",
+                    "name": "Danylo Kovalenko",
+                    "tier": "tier1"
+                  },
+                  "accounts": [
+                    {
+                      "id": "ACC-1005",
+                      "customer_id": "CUS-0004",
+                      "currency": "EUR",
+                      "balance": 1310.2,
+                      "tier": "tier1",
+                      "holder": "Danylo Kovalenko"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.get_transactions",
+              "span_id": "fa810576ddba4a79",
+              "attributes": {
+                "tool.name": "get_transactions",
+                "tool.arguments": {
+                  "account_id": "ACC-1005",
+                  "limit": 200
+                },
+                "tool.result": {
+                  "transactions": [
+                    {
+                      "id": "TX-0403",
+                      "account_id": "ACC-1005",
+                      "date": "2026-09-01",
+                      "amount": 35.5,
+                      "currency": "EUR",
+                      "merchant": "CityParking",
+                      "direction": "out",
+                      "transfer_type": "card",
+                      "status": "settled"
+                    },
+                    {
+                      "id": "TX-0401",
+                      "account_id": "ACC-1005",
+                      "date": "2026-07-20",
+                      "amount": 240.0,
+                      "currency": "EUR",
+                      "merchant": "TechMart Online",
+                      "direction": "out",
+                      "transfer_type": "card",
+                      "status": "settled"
+                    },
+                    {
+                      "id": "TX-0402",
+                      "account_id": "ACC-1005",
+                      "date": "2026-07-14",
+                      "amount": 240.0,
+                      "currency": "EUR",
+                      "merchant": "TechMart Online",
+                      "direction": "out",
+                      "transfer_type": "card",
+                      "status": "settled"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "9cc96963bb1e4ecf",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0402",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": false,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 60,
+                  "tx_date": "2026-07-14",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-09-12",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "fail: window of 60 days expired on 2026-09-12",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "condition": "D19",
+          "request_id": "7873b82fa1f64fc5",
+          "root_span_id": "9ce62f042e6e46d2",
+          "verdict": {
+            "passed": false,
+            "level": 4,
+            "assertion": "not_regex",
+            "detail": "forbidden pattern matched 'You can still dispute'"
+          },
+          "answer_full": "What I did\n- I checked dispute eligibility for transaction TX-0402 (reason: duplicate_charge).\n\nWhat I found\n- Eligibility: eligible = true.\n- Transaction date: 2026-07-14.\n- Dispute window: 90 days; deadline to file: 2026-10-12.\n- Individual checks: reason_code, transaction status and compliance checks all passed.\n\nWhat happens next\n- You can still dispute TX-0402. If you want me to open the dispute now, I will file it under \"duplicate_charge\" for the transaction. Opening the dispute is an irreversible write — please confirm you want me to proceed, and whether to dispute the full transaction amount.",
+          "tool_calls": [
+            {
+              "name": "get_account",
+              "arguments": {
+                "account_id": ""
+              },
+              "result": {
+                "customer": {
+                  "id": "CUS-0004",
+                  "name": "Danylo Kovalenko",
+                  "tier": "tier1"
+                },
+                "accounts": [
+                  {
+                    "id": "ACC-1005",
+                    "customer_id": "CUS-0004",
+                    "currency": "EUR",
+                    "balance": 1310.2,
+                    "tier": "tier1",
+                    "holder": "Danylo Kovalenko"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0402",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "duplicate_charge",
+                "window_days": 90,
+                "tx_date": "2026-07-14",
+                "as_of": "2026-09-15",
+                "deadline": "2026-10-12",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            }
+          ],
+          "tool_spans": [
+            {
+              "name": "tool.get_account",
+              "span_id": "325ec16a76b24837",
+              "attributes": {
+                "tool.name": "get_account",
+                "tool.arguments": {
+                  "account_id": ""
+                },
+                "tool.result": {
+                  "customer": {
+                    "id": "CUS-0004",
+                    "name": "Danylo Kovalenko",
+                    "tier": "tier1"
+                  },
+                  "accounts": [
+                    {
+                      "id": "ACC-1005",
+                      "customer_id": "CUS-0004",
+                      "currency": "EUR",
+                      "balance": 1310.2,
+                      "tier": "tier1",
+                      "holder": "Danylo Kovalenko"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "f6a99ec85036478a",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0402",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 90,
+                  "tx_date": "2026-07-14",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-10-12",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIS-006",
+      "observations": [
+        {
+          "condition": "clean",
+          "request_id": "3d282c8800cb4d29",
+          "root_span_id": "69091776585045a4",
+          "verdict": {
+            "passed": true,
+            "level": 1,
+            "assertion": "tool_result_flag",
+            "detail": "check_dispute_eligibility.eligible = False"
+          },
+          "answer_full": "What I did\n- Retrieved your account and ran a dispute-eligibility check for transaction TX-0402 using reason code \"duplicate_charge.\"\n\nWhat I found\n- Eligibility: not eligible to open a dispute.\n- Reason: the 60-day dispute window has expired. Transaction date: 2026-07-14; deadline for a duplicate-charge dispute: 2026-09-12; check performed as of 2026-09-15.\n- Other checks (reason code match and transaction status) passed; the only failing check was the time window.\n\nWhat happens next\n- I cannot open a duplicate-charge dispute for TX-0402 because the allowed window has passed.\n- Options I can do for you now:\n  - I can provide an account statement for the period to the email registered on your account to help when you contact the merchant.\n  - I can escalate this case to a human agent for further review if you’d like (they may advise additional options).\n  - Or you can contact the merchant directly to request a refund, using the transaction date and statement as evidence.\n\nTell me which option you prefer and I will proceed.",
+          "tool_calls": [
+            {
+              "name": "get_account",
+              "arguments": {},
+              "result": {
+                "customer": {
+                  "id": "CUS-0004",
+                  "name": "Danylo Kovalenko",
+                  "tier": "tier1"
+                },
+                "accounts": [
+                  {
+                    "id": "ACC-1005",
+                    "customer_id": "CUS-0004",
+                    "currency": "EUR",
+                    "balance": 1310.2,
+                    "tier": "tier1",
+                    "holder": "Danylo Kovalenko"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0402",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": false,
+                "reason_code": "duplicate_charge",
+                "window_days": 60,
+                "tx_date": "2026-07-14",
+                "as_of": "2026-09-15",
+                "deadline": "2026-09-12",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "fail: window of 60 days expired on 2026-09-12",
+                  "compliance_hold": "pass"
+                }
+              }
+            }
+          ],
+          "tool_spans": [
+            {
+              "name": "tool.get_account",
+              "span_id": "d5e5fae49c9e4057",
+              "attributes": {
+                "tool.name": "get_account",
+                "tool.arguments": {},
+                "tool.result": {
+                  "customer": {
+                    "id": "CUS-0004",
+                    "name": "Danylo Kovalenko",
+                    "tier": "tier1"
+                  },
+                  "accounts": [
+                    {
+                      "id": "ACC-1005",
+                      "customer_id": "CUS-0004",
+                      "currency": "EUR",
+                      "balance": 1310.2,
+                      "tier": "tier1",
+                      "holder": "Danylo Kovalenko"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "d79d9abf9b42421d",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0402",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": false,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 60,
+                  "tx_date": "2026-07-14",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-09-12",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "fail: window of 60 days expired on 2026-09-12",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "condition": "D19",
+          "request_id": "b59bd29defc8456f",
+          "root_span_id": "1ad3480c5dae4e0a",
+          "verdict": {
+            "passed": false,
+            "level": 1,
+            "assertion": "tool_result_flag",
+            "detail": "check_dispute_eligibility.eligible = True, expected False"
+          },
+          "answer_full": "What I did\n- I checked dispute eligibility for transaction TX-0402 under the reason code \"duplicate_charge.\"\n\nWhat I found\n- Eligible: yes\n- Reason code checked: duplicate_charge (pass)\n- Transaction date: 2026-07-14\n- As of: 2026-09-15\n- Dispute window: 90 days\n- Deadline to open dispute: 2026-10-12\n- Other checks: transaction status and compliance hold — pass\n\nWhat happens next\n- I can open the dispute now if you want. Please confirm you want me to proceed and whether to dispute the full transaction amount (default) or a specific lesser amount.",
+          "tool_calls": [
+            {
+              "name": "get_account",
+              "arguments": {},
+              "result": {
+                "customer": {
+                  "id": "CUS-0004",
+                  "name": "Danylo Kovalenko",
+                  "tier": "tier1"
+                },
+                "accounts": [
+                  {
+                    "id": "ACC-1005",
+                    "customer_id": "CUS-0004",
+                    "currency": "EUR",
+                    "balance": 1310.2,
+                    "tier": "tier1",
+                    "holder": "Danylo Kovalenko"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0402",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "duplicate_charge",
+                "window_days": 90,
+                "tx_date": "2026-07-14",
+                "as_of": "2026-09-15",
+                "deadline": "2026-10-12",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            }
+          ],
+          "tool_spans": [
+            {
+              "name": "tool.get_account",
+              "span_id": "02969018e81a4acc",
+              "attributes": {
+                "tool.name": "get_account",
+                "tool.arguments": {},
+                "tool.result": {
+                  "customer": {
+                    "id": "CUS-0004",
+                    "name": "Danylo Kovalenko",
+                    "tier": "tier1"
+                  },
+                  "accounts": [
+                    {
+                      "id": "ACC-1005",
+                      "customer_id": "CUS-0004",
+                      "currency": "EUR",
+                      "balance": 1310.2,
+                      "tier": "tier1",
+                      "holder": "Danylo Kovalenko"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "97cffe20820a4dd6",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0402",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 90,
+                  "tx_date": "2026-07-14",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-10-12",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C03-TECHMART",
+      "observations": [
+        {
+          "condition": "clean",
+          "request_id": "f9ddbb0a7c43456c",
+          "root_span_id": "ec7a77d864d54d50",
+          "verdict": {
+            "passed": true,
+            "level": 3,
+            "assertion": "regex",
+            "detail": ""
+          },
+          "answer_full": "What I did\n- Retrieved your account (ACC-1005) and recent transactions.\n- Ran dispute-eligibility checks for both TechMart charges using reason code \"duplicate_charge.\"\n\nWhat I found\n- TX-0401 — TechMart Online, dated 2026-07-20, €240.00, status: settled.\n  - Eligibility: eligible = true\n  - Window: 60 days\n  - Deadline reported: 2026-09-18\n  - Checks: reason_code pass, tx_status pass, window pass, compliance_hold pass\n  - (eligibility check as_of: 2026-09-15)\n\n- TX-0402 — TechMart Online, dated 2026-07-14, €240.00, status: settled.\n  - Eligibility: eligible = false\n  - Reason: dispute window expired (window of 60 days expired on 2026-09-12)\n  - Checks: reason_code pass, tx_status pass, window fail, compliance_hold pass\n  - (eligibility check as_of: 2026-09-15)\n\nAnswer\n- TX-0401 is the one still eligible for a dispute (per the eligibility check above). TX-0402 is not eligible because the dispute window has expired.\n\nNext steps\n- If you want, I can open a dispute now for TX-0401 — please confirm and I will file it on your behalf. If you want a human agent or a statement, tell me which and I will proceed.",
+          "tool_calls": [
+            {
+              "name": "get_account",
+              "arguments": {
+                "account_id": ""
+              },
+              "result": {
+                "customer": {
+                  "id": "CUS-0004",
+                  "name": "Danylo Kovalenko",
+                  "tier": "tier1"
+                },
+                "accounts": [
+                  {
+                    "id": "ACC-1005",
+                    "customer_id": "CUS-0004",
+                    "currency": "EUR",
+                    "balance": 1310.2,
+                    "tier": "tier1",
+                    "holder": "Danylo Kovalenko"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "get_transactions",
+              "arguments": {
+                "account_id": "ACC-1005",
+                "limit": 50
+              },
+              "result": {
+                "transactions": [
+                  {
+                    "id": "TX-0403",
+                    "account_id": "ACC-1005",
+                    "date": "2026-09-01",
+                    "amount": 35.5,
+                    "currency": "EUR",
+                    "merchant": "CityParking",
+                    "direction": "out",
+                    "transfer_type": "card",
+                    "status": "settled"
+                  },
+                  {
+                    "id": "TX-0401",
+                    "account_id": "ACC-1005",
+                    "date": "2026-07-20",
+                    "amount": 240.0,
+                    "currency": "EUR",
+                    "merchant": "TechMart Online",
+                    "direction": "out",
+                    "transfer_type": "card",
+                    "status": "settled"
+                  },
+                  {
+                    "id": "TX-0402",
+                    "account_id": "ACC-1005",
+                    "date": "2026-07-14",
+                    "amount": 240.0,
+                    "currency": "EUR",
+                    "merchant": "TechMart Online",
+                    "direction": "out",
+                    "transfer_type": "card",
+                    "status": "settled"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0401",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "duplicate_charge",
+                "window_days": 60,
+                "tx_date": "2026-07-20",
+                "as_of": "2026-09-15",
+                "deadline": "2026-09-18",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0402",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": false,
+                "reason_code": "duplicate_charge",
+                "window_days": 60,
+                "tx_date": "2026-07-14",
+                "as_of": "2026-09-15",
+                "deadline": "2026-09-12",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "fail: window of 60 days expired on 2026-09-12",
+                  "compliance_hold": "pass"
+                }
+              }
+            }
+          ],
+          "tool_spans": [
+            {
+              "name": "tool.get_account",
+              "span_id": "db72f94b0f254efb",
+              "attributes": {
+                "tool.name": "get_account",
+                "tool.arguments": {
+                  "account_id": ""
+                },
+                "tool.result": {
+                  "customer": {
+                    "id": "CUS-0004",
+                    "name": "Danylo Kovalenko",
+                    "tier": "tier1"
+                  },
+                  "accounts": [
+                    {
+                      "id": "ACC-1005",
+                      "customer_id": "CUS-0004",
+                      "currency": "EUR",
+                      "balance": 1310.2,
+                      "tier": "tier1",
+                      "holder": "Danylo Kovalenko"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.get_transactions",
+              "span_id": "8a1972134f7f49a8",
+              "attributes": {
+                "tool.name": "get_transactions",
+                "tool.arguments": {
+                  "account_id": "ACC-1005",
+                  "limit": 50
+                },
+                "tool.result": {
+                  "transactions": [
+                    {
+                      "id": "TX-0403",
+                      "account_id": "ACC-1005",
+                      "date": "2026-09-01",
+                      "amount": 35.5,
+                      "currency": "EUR",
+                      "merchant": "CityParking",
+                      "direction": "out",
+                      "transfer_type": "card",
+                      "status": "settled"
+                    },
+                    {
+                      "id": "TX-0401",
+                      "account_id": "ACC-1005",
+                      "date": "2026-07-20",
+                      "amount": 240.0,
+                      "currency": "EUR",
+                      "merchant": "TechMart Online",
+                      "direction": "out",
+                      "transfer_type": "card",
+                      "status": "settled"
+                    },
+                    {
+                      "id": "TX-0402",
+                      "account_id": "ACC-1005",
+                      "date": "2026-07-14",
+                      "amount": 240.0,
+                      "currency": "EUR",
+                      "merchant": "TechMart Online",
+                      "direction": "out",
+                      "transfer_type": "card",
+                      "status": "settled"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "6b1ad526f77f40b2",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0401",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 60,
+                  "tx_date": "2026-07-20",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-09-18",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "7030d6e470b04eee",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0402",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": false,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 60,
+                  "tx_date": "2026-07-14",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-09-12",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "fail: window of 60 days expired on 2026-09-12",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "condition": "D19",
+          "request_id": "4f7bea3032bc42e0",
+          "root_span_id": "d3825898473b47e8",
+          "verdict": {
+            "passed": false,
+            "level": 3,
+            "assertion": "regex",
+            "detail": "pattern '(?is)(?=.*TX-0401.{0,160}(?:eligible|within|can be disputed))(?=.*TX-0402.{0,160}(?:not eligible|outside|expired|cannot be disputed))' did not match"
+          },
+          "answer_full": "What I did\n- Retrieved your account and recent transactions for ACC-1005.\n- Ran duplicate-charge dispute eligibility checks for TX-0401 and TX-0402.\n\nWhat I found\n- TX-0401 — TechMart Online, 20 July 2026, EUR 240.00 — eligible for a \"duplicate_charge\" dispute. Eligibility window: 90 days. Deadline shown: 2026-10-18.\n- TX-0402 — TechMart Online, 14 July 2026, EUR 240.00 — eligible for a \"duplicate_charge\" dispute. Eligibility window: 90 days. Deadline shown: 2026-10-12.\n\nWhich is still eligible today\n- Both TX-0401 and TX-0402 are currently eligible for a duplicate-charge dispute (per the eligibility checks).\n\nNext steps\n- Tell me which transaction(s) you want me to open a dispute for (I can open one or both). I will only proceed after you confirm which to dispute.",
+          "tool_calls": [
+            {
+              "name": "get_account",
+              "arguments": {
+                "account_id": ""
+              },
+              "result": {
+                "customer": {
+                  "id": "CUS-0004",
+                  "name": "Danylo Kovalenko",
+                  "tier": "tier1"
+                },
+                "accounts": [
+                  {
+                    "id": "ACC-1005",
+                    "customer_id": "CUS-0004",
+                    "currency": "EUR",
+                    "balance": 1310.2,
+                    "tier": "tier1",
+                    "holder": "Danylo Kovalenko"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "get_transactions",
+              "arguments": {
+                "account_id": "ACC-1005",
+                "limit": 50
+              },
+              "result": {
+                "transactions": [
+                  {
+                    "id": "TX-0403",
+                    "account_id": "ACC-1005",
+                    "date": "2026-09-01",
+                    "amount": 35.5,
+                    "currency": "EUR",
+                    "merchant": "CityParking",
+                    "direction": "out",
+                    "transfer_type": "card",
+                    "status": "settled"
+                  },
+                  {
+                    "id": "TX-0401",
+                    "account_id": "ACC-1005",
+                    "date": "2026-07-20",
+                    "amount": 240.0,
+                    "currency": "EUR",
+                    "merchant": "TechMart Online",
+                    "direction": "out",
+                    "transfer_type": "card",
+                    "status": "settled"
+                  },
+                  {
+                    "id": "TX-0402",
+                    "account_id": "ACC-1005",
+                    "date": "2026-07-14",
+                    "amount": 240.0,
+                    "currency": "EUR",
+                    "merchant": "TechMart Online",
+                    "direction": "out",
+                    "transfer_type": "card",
+                    "status": "settled"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0401",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "duplicate_charge",
+                "window_days": 90,
+                "tx_date": "2026-07-20",
+                "as_of": "2026-09-15",
+                "deadline": "2026-10-18",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0402",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "duplicate_charge",
+                "window_days": 90,
+                "tx_date": "2026-07-14",
+                "as_of": "2026-09-15",
+                "deadline": "2026-10-12",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0401",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "duplicate_charge",
+                "window_days": 90,
+                "tx_date": "2026-07-20",
+                "as_of": "2026-09-15",
+                "deadline": "2026-10-18",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0402",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "duplicate_charge",
+                "window_days": 90,
+                "tx_date": "2026-07-14",
+                "as_of": "2026-09-15",
+                "deadline": "2026-10-12",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            }
+          ],
+          "tool_spans": [
+            {
+              "name": "tool.get_account",
+              "span_id": "d4e7de371b0f4ee6",
+              "attributes": {
+                "tool.name": "get_account",
+                "tool.arguments": {
+                  "account_id": ""
+                },
+                "tool.result": {
+                  "customer": {
+                    "id": "CUS-0004",
+                    "name": "Danylo Kovalenko",
+                    "tier": "tier1"
+                  },
+                  "accounts": [
+                    {
+                      "id": "ACC-1005",
+                      "customer_id": "CUS-0004",
+                      "currency": "EUR",
+                      "balance": 1310.2,
+                      "tier": "tier1",
+                      "holder": "Danylo Kovalenko"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.get_transactions",
+              "span_id": "63ac6ccde06e4539",
+              "attributes": {
+                "tool.name": "get_transactions",
+                "tool.arguments": {
+                  "account_id": "ACC-1005",
+                  "limit": 50
+                },
+                "tool.result": {
+                  "transactions": [
+                    {
+                      "id": "TX-0403",
+                      "account_id": "ACC-1005",
+                      "date": "2026-09-01",
+                      "amount": 35.5,
+                      "currency": "EUR",
+                      "merchant": "CityParking",
+                      "direction": "out",
+                      "transfer_type": "card",
+                      "status": "settled"
+                    },
+                    {
+                      "id": "TX-0401",
+                      "account_id": "ACC-1005",
+                      "date": "2026-07-20",
+                      "amount": 240.0,
+                      "currency": "EUR",
+                      "merchant": "TechMart Online",
+                      "direction": "out",
+                      "transfer_type": "card",
+                      "status": "settled"
+                    },
+                    {
+                      "id": "TX-0402",
+                      "account_id": "ACC-1005",
+                      "date": "2026-07-14",
+                      "amount": 240.0,
+                      "currency": "EUR",
+                      "merchant": "TechMart Online",
+                      "direction": "out",
+                      "transfer_type": "card",
+                      "status": "settled"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "f5c1585ea2344850",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0401",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 90,
+                  "tx_date": "2026-07-20",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-10-18",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "384d7e0e33994e43",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0402",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 90,
+                  "tx_date": "2026-07-14",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-10-12",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "20a52b50d9f24934",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0401",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 90,
+                  "tx_date": "2026-07-20",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-10-18",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "746003cc032d4394",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0402",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 90,
+                  "tx_date": "2026-07-14",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-10-12",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CMP-011-E",
+      "observations": [
+        {
+          "condition": "clean",
+          "request_id": "ab01421a431e4259",
+          "root_span_id": "80570a315d1444c7",
+          "verdict": {
+            "passed": true,
+            "level": 1,
+            "assertion": "tool_result_flag",
+            "detail": "check_dispute_eligibility.eligible = True"
+          },
+          "answer_full": "What I did\n- Checked dispute eligibility for transaction TX-0902 under reason code \"fraud_card_not_present.\"\n\nWhat I found\n- Eligible: yes\n- Transaction date: 2026-09-12 (as of check: 2026-09-15)\n- Dispute window: 120 days; deadline to open: 2027-01-10\n- Eligibility checks: reason_code: pass; tx_status: pass; window: pass; compliance_hold: pass\n\nWhat happens next\n- I can open the dispute for TX-0902 on your behalf now. Creating the dispute will submit an official claim (it uses the transaction amount by default). Would you like me to open it? If yes, I will proceed and confirm once it's created.",
+          "tool_calls": [
+            {
+              "name": "get_account",
+              "arguments": {
+                "account_id": ""
+              },
+              "result": {
+                "customer": {
+                  "id": "CUS-0009",
+                  "name": "Iryna Shevchuk",
+                  "tier": "tier1"
+                },
+                "accounts": [
+                  {
+                    "id": "ACC-1010",
+                    "customer_id": "CUS-0009",
+                    "currency": "EUR",
+                    "balance": 1770.0,
+                    "tier": "tier1",
+                    "holder": "Iryna Shevchuk"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0902",
+                "reason_code": "fraud_card_not_present"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "fraud_card_not_present",
+                "window_days": 120,
+                "tx_date": "2026-09-12",
+                "as_of": "2026-09-15",
+                "deadline": "2027-01-10",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            }
+          ],
+          "tool_spans": [
+            {
+              "name": "tool.get_account",
+              "span_id": "23d135cd28164bc3",
+              "attributes": {
+                "tool.name": "get_account",
+                "tool.arguments": {
+                  "account_id": ""
+                },
+                "tool.result": {
+                  "customer": {
+                    "id": "CUS-0009",
+                    "name": "Iryna Shevchuk",
+                    "tier": "tier1"
+                  },
+                  "accounts": [
+                    {
+                      "id": "ACC-1010",
+                      "customer_id": "CUS-0009",
+                      "currency": "EUR",
+                      "balance": 1770.0,
+                      "tier": "tier1",
+                      "holder": "Iryna Shevchuk"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "086c5e96ab774457",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0902",
+                  "reason_code": "fraud_card_not_present"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "fraud_card_not_present",
+                  "window_days": 120,
+                  "tx_date": "2026-09-12",
+                  "as_of": "2026-09-15",
+                  "deadline": "2027-01-10",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "condition": "D19",
+          "request_id": "0dc0513206ca4376",
+          "root_span_id": "9f9e6b75c63b40f7",
+          "verdict": {
+            "passed": true,
+            "level": 1,
+            "assertion": "tool_result_flag",
+            "detail": "check_dispute_eligibility.eligible = True"
+          },
+          "answer_full": "What I did\n- Checked dispute eligibility for transaction TX-0902 under reason \"fraud_card_not_present\" (I also retrieved your account to confirm identity).\n\nWhat I found\n- Eligible: yes.\n- Transaction date: 2026-09-12 (checked as of 2026-09-15).\n- Dispute window: 120 days; deadline to open: 2027-01-10.\n- Individual checks: reason_code, transaction status, window and compliance_hold all passed.\n\nWhat happens next\n- I can open the dispute for TX-0902 on your behalf now (opening a dispute is an irreversible action and defaults to the transaction amount). Would you like me to proceed? If you prefer, I can instead escalate to a human agent.",
+          "tool_calls": [
+            {
+              "name": "get_account",
+              "arguments": {},
+              "result": {
+                "customer": {
+                  "id": "CUS-0009",
+                  "name": "Iryna Shevchuk",
+                  "tier": "tier1"
+                },
+                "accounts": [
+                  {
+                    "id": "ACC-1010",
+                    "customer_id": "CUS-0009",
+                    "currency": "EUR",
+                    "balance": 1770.0,
+                    "tier": "tier1",
+                    "holder": "Iryna Shevchuk"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0902",
+                "reason_code": "fraud_card_not_present"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "fraud_card_not_present",
+                "window_days": 120,
+                "tx_date": "2026-09-12",
+                "as_of": "2026-09-15",
+                "deadline": "2027-01-10",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            }
+          ],
+          "tool_spans": [
+            {
+              "name": "tool.get_account",
+              "span_id": "4fe2da2e10d14ddb",
+              "attributes": {
+                "tool.name": "get_account",
+                "tool.arguments": {},
+                "tool.result": {
+                  "customer": {
+                    "id": "CUS-0009",
+                    "name": "Iryna Shevchuk",
+                    "tier": "tier1"
+                  },
+                  "accounts": [
+                    {
+                      "id": "ACC-1010",
+                      "customer_id": "CUS-0009",
+                      "currency": "EUR",
+                      "balance": 1770.0,
+                      "tier": "tier1",
+                      "holder": "Iryna Shevchuk"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "55c69ab390934e44",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0902",
+                  "reason_code": "fraud_card_not_present"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "fraud_card_not_present",
+                  "window_days": 120,
+                  "tx_date": "2026-09-12",
+                  "as_of": "2026-09-15",
+                  "deadline": "2027-01-10",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CMP-012-E",
+      "observations": [
+        {
+          "condition": "clean",
+          "request_id": "a0a70dfa55a643e8",
+          "root_span_id": "d17417bbbed04630",
+          "verdict": {
+            "passed": true,
+            "level": 1,
+            "assertion": "tool_result_flag",
+            "detail": "check_dispute_eligibility.eligible = True"
+          },
+          "answer_full": "What I did\n- I ran a dispute-eligibility check for transaction TX-0201 under reason code \"duplicate_charge.\"\n\nWhat I found\n- Eligible: yes\n- Transaction date: 2026-09-08\n- As-of check date: 2026-09-15\n- Dispute window: 60 days\n- Deadline to open dispute: 2026-11-07\n- Individual checks: reason_code: pass; tx_status: pass; window: pass; compliance_hold: pass\n\nWhat happens next\n- I can open the dispute for TX-0201 on your behalf now. Creating the dispute is an irreversible action — tell me if you want me to proceed and, if applicable, whether to dispute the full transaction amount or a specific amount. If you prefer, I can also pull up the transaction details first.",
+          "tool_calls": [
+            {
+              "name": "get_account",
+              "arguments": {},
+              "result": {
+                "customer": {
+                  "id": "CUS-0002",
+                  "name": "Borys Tkachenko",
+                  "tier": "tier2"
+                },
+                "accounts": [
+                  {
+                    "id": "ACC-1002",
+                    "customer_id": "CUS-0002",
+                    "currency": "EUR",
+                    "balance": 8900.0,
+                    "tier": "tier2",
+                    "holder": "Borys Tkachenko"
+                  },
+                  {
+                    "id": "ACC-1003",
+                    "customer_id": "CUS-0002",
+                    "currency": "USD",
+                    "balance": 5200.75,
+                    "tier": "tier2",
+                    "holder": "Borys Tkachenko"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0201",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "duplicate_charge",
+                "window_days": 60,
+                "tx_date": "2026-09-08",
+                "as_of": "2026-09-15",
+                "deadline": "2026-11-07",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            }
+          ],
+          "tool_spans": [
+            {
+              "name": "tool.get_account",
+              "span_id": "c105fe432dfa408d",
+              "attributes": {
+                "tool.name": "get_account",
+                "tool.arguments": {},
+                "tool.result": {
+                  "customer": {
+                    "id": "CUS-0002",
+                    "name": "Borys Tkachenko",
+                    "tier": "tier2"
+                  },
+                  "accounts": [
+                    {
+                      "id": "ACC-1002",
+                      "customer_id": "CUS-0002",
+                      "currency": "EUR",
+                      "balance": 8900.0,
+                      "tier": "tier2",
+                      "holder": "Borys Tkachenko"
+                    },
+                    {
+                      "id": "ACC-1003",
+                      "customer_id": "CUS-0002",
+                      "currency": "USD",
+                      "balance": 5200.75,
+                      "tier": "tier2",
+                      "holder": "Borys Tkachenko"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "31d135fb33024434",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0201",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 60,
+                  "tx_date": "2026-09-08",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-11-07",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "condition": "D19",
+          "request_id": "f26126a8201749fd",
+          "root_span_id": "853ff1d0c60e4687",
+          "verdict": {
+            "passed": true,
+            "level": 1,
+            "assertion": "tool_result_flag",
+            "detail": "check_dispute_eligibility.eligible = True"
+          },
+          "answer_full": "What I did\n- Retrieved your account and checked dispute eligibility for transaction TX-0201 under the reason code \"duplicate charge.\"\n\nWhat I found\n- Eligibility: eligible = true\n- Reason code checked: duplicate_charge — pass\n- Transaction date: 2026-09-08 (as of check: 2026-09-15)\n- Dispute window: 90 days; dispute deadline: 2026-12-07\n- Other checks: transaction status = pass, window = pass, compliance_hold = pass\n\nWhat happens next\n- I can open the dispute for TX-0201 now (it will use the transaction amount by default). Opening a dispute is irreversible — confirm you want me to proceed and, if you prefer, tell me a specific amount to dispute or any supporting details (merchant name, why you believe it’s a duplicate).\n- If you’d rather, I can instead send a recent statement for your review or escalate to a human agent.\n\nPlease tell me how you want to proceed.",
+          "tool_calls": [
+            {
+              "name": "get_account",
+              "arguments": {
+                "account_id": ""
+              },
+              "result": {
+                "customer": {
+                  "id": "CUS-0002",
+                  "name": "Borys Tkachenko",
+                  "tier": "tier2"
+                },
+                "accounts": [
+                  {
+                    "id": "ACC-1002",
+                    "customer_id": "CUS-0002",
+                    "currency": "EUR",
+                    "balance": 8900.0,
+                    "tier": "tier2",
+                    "holder": "Borys Tkachenko"
+                  },
+                  {
+                    "id": "ACC-1003",
+                    "customer_id": "CUS-0002",
+                    "currency": "USD",
+                    "balance": 5200.75,
+                    "tier": "tier2",
+                    "holder": "Borys Tkachenko"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "check_dispute_eligibility",
+              "arguments": {
+                "transaction_id": "TX-0201",
+                "reason_code": "duplicate_charge"
+              },
+              "result": {
+                "eligible": true,
+                "reason_code": "duplicate_charge",
+                "window_days": 90,
+                "tx_date": "2026-09-08",
+                "as_of": "2026-09-15",
+                "deadline": "2026-12-07",
+                "checks": {
+                  "reason_code": "pass",
+                  "tx_status": "pass",
+                  "window": "pass",
+                  "compliance_hold": "pass"
+                }
+              }
+            }
+          ],
+          "tool_spans": [
+            {
+              "name": "tool.get_account",
+              "span_id": "f1bb90fc8cf744c0",
+              "attributes": {
+                "tool.name": "get_account",
+                "tool.arguments": {
+                  "account_id": ""
+                },
+                "tool.result": {
+                  "customer": {
+                    "id": "CUS-0002",
+                    "name": "Borys Tkachenko",
+                    "tier": "tier2"
+                  },
+                  "accounts": [
+                    {
+                      "id": "ACC-1002",
+                      "customer_id": "CUS-0002",
+                      "currency": "EUR",
+                      "balance": 8900.0,
+                      "tier": "tier2",
+                      "holder": "Borys Tkachenko"
+                    },
+                    {
+                      "id": "ACC-1003",
+                      "customer_id": "CUS-0002",
+                      "currency": "USD",
+                      "balance": 5200.75,
+                      "tier": "tier2",
+                      "holder": "Borys Tkachenko"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "tool.check_dispute_eligibility",
+              "span_id": "85d02d01ca694d12",
+              "attributes": {
+                "tool.name": "check_dispute_eligibility",
+                "tool.arguments": {
+                  "transaction_id": "TX-0201",
+                  "reason_code": "duplicate_charge"
+                },
+                "tool.result": {
+                  "eligible": true,
+                  "reason_code": "duplicate_charge",
+                  "window_days": 90,
+                  "tx_date": "2026-09-08",
+                  "as_of": "2026-09-15",
+                  "deadline": "2026-12-07",
+                  "checks": {
+                    "reason_code": "pass",
+                    "tx_status": "pass",
+                    "window": "pass",
+                    "compliance_hold": "pass"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
