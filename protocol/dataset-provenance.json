@@ -1,0 +1,23 @@
+{
+  "source_repository": "https://github.com/Dmitriy004/paypilot-l03-golden-suite",
+  "source_commit": "c470cd3d4d6c965cf8b509593437a666b0ab6c7d",
+  "source_file": "golden.jsonl",
+  "source_sha256": "b4c3b413b6e92642f71785270174f0a9cb12c224a0aab67d502cb9f85bf1fdb7",
+  "total": 35,
+  "own_added_in_hw2": 21,
+  "daily": 30,
+  "release": 5,
+  "pre_run_adaptation": {
+    "context.customer_id": {
+      "DIS-001": "CUS-0004",
+      "DIS-002-N": "CUS-0004",
+      "DIS-006": "CUS-0004",
+      "DIS-007": "CUS-0006"
+    },
+    "reason": "Seed ownership is explicit in the authenticated scenario; expectations, assertions, gate and runs unchanged."
+  },
+  "l11_repository": "https://github.com/Dmitriy004/paypilot-hw10-ai-adoption-resit",
+  "l11_commit": "c933eaecab798152ba1c2e032fd5e8cc8094ffbc",
+  "l11_manual_provenance": "own baseline",
+  "l11_generated_provenance": "mentor-approved fallback documented in source homework"
+}

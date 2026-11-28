@@ -2,3 +2,7 @@
 __pycache__/
 .pytest_cache/
 reports/traces/
+
+.idea/
+.task/
+.superpowers/
