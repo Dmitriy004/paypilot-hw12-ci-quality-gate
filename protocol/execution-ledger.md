@@ -19,3 +19,6 @@
 - D19CI46200139509:27/30PASS,3FAIL точноDIS-002-N/DIS-006/C03-TECHMART,0errors;427.1с. Прогноз3/3,додатковихпадінь0/27. Інструментwindow90/eligibleTrueдоведенийспанами;незалежнийenginewindow60/eligibleFalse.
 - PR2доclose мавrequired dailyFAILURE+BLOCKED+disabledMerge. СкриншотSHAзбережений уJSON. ПісляcapturePRзакритобезmerge;рольадміна/requiredcheckнепослаблювались. ДвапозитивніконтроліPASSнаобохпрофілях.
 - Локальнийстендповернувдоinitialgpt-4.1-mini;Ollama,якадозавданнябулазупинена,зновузупинена;данімоделітастарірепозиторії/indexнечіпав.
+
+- Publiccleanclone60c1d69:tests25PASS/dry0,compare1черезпропущенийbaselineJSON. Оригіналдоданоокремимкомітомee6bf0a;newemptyGitHubcloneee6bf0a:25PASS,dry0,compare0,report/usagebytehashesPASS,trackedstatusclean,.envнеперенесено,новихAPI0.
+- ПакетготовийдозахищеногоPRоформлення;йогослужбовийCIпісляекспериментальних6runнепідміняючастиноюфінальногонабору. Післяgreenпотрібніmerge/GoITsuccess/обов’язковийaiq-finalpost-task;вонинепозначеніствердженнямнаперед.
