@@ -1,6 +1,3 @@
-# Набори й записи прогонів — завжди LF, на будь-якій ОС
+*.sh text eol=lf
+*.yml text eol=lf
 *.jsonl text eol=lf
-*.json  text eol=lf
-*.py    text eol=lf
-*.md    text eol=lf
-Makefile text eol=lf
