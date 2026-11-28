@@ -37,10 +37,55 @@ jobs:
         run: bash scripts/ci_bootstrap_stand.sh --prepare-only
       - name: Smoke check (--dry-run)
         run: docker compose run --rm eval --dry-run
+      - name: Start pinned stand (agent secret only)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: bash scripts/ci_bootstrap_stand.sh --start
+      - name: Run eval gate (daily)
+        run: docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean -e DEFECTS eval
       - name: Upload eval report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: eval-report
-          path: reports/run-*.json
+          path: |
+            reports/run-*.json
+            reports/traces/
+          if-no-files-found: error
           retention-days: 90
+  release:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.layer == 'release')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GATE: release
+      PROFILE: clean
+      DEFECTS: ""
+      JUDGE_BACKEND: ollama
+      JUDGE_MODEL: qwen2.5:3b
+      OLLAMA_URL: http://host.docker.internal:11434
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require local judge perimeter (fail closed before agent calls)
+        run: curl --fail --silent --show-error --max-time 5 http://localhost:11434/api/tags
+      - name: Prepare pinned dependencies
+        run: bash scripts/ci_bootstrap_stand.sh --prepare-only
+      - name: Run eval gate (release)
+        run: docker compose run --rm -e SET -e GATE -e PROFILE -e JUDGE_BACKEND -e JUDGE_MODEL -e OLLAMA_URL eval
+      - name: Upload release report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-release
+          path: reports/run-*.json
+          if-no-files-found: warn
+          retention-days: 90
+  deploy:
+    needs: release
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deployment dependency demonstration
+        run: echo "Release gate passed; deployment placeholder only."
