@@ -1,64 +1,42 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-STAND_REPO="${STAND_REPO:-https://github.com/sergeytkachenko/paypilot-stand-shared.git}"
-L11_REPO="${L11_REPO:-https://github.com/sergeytkachenko/paypilot-l11-eval.git}"
+mode="${1:---start}"
 STAND_PATH="${STAND_DIR:-../paypilot-stand}"
 L11_PATH="${L11_DIR:-../l11}"
+STAND_SHA="74f1995ca8e8e64e4526e374535c2c4e71a2bde1"
+L11_SHA="c933eaecab798152ba1c2e032fd5e8cc8094ffbc"
 
-if [ ! -d "$STAND_PATH/.git" ]; then
-  git clone --depth 1 "$STAND_REPO" "$STAND_PATH"
-fi
-
-if [ ! -d "$L11_PATH" ]; then
-  git clone --depth 1 "$L11_REPO" "$L11_PATH" || mkdir -p "$L11_PATH/tests/manual" "$L11_PATH/tests/generated"
-fi
-
-if [ -d "tests_l11_reference" ]; then
-  if [ -z "$(find "$L11_PATH/tests/manual" -name 'test_*.py' 2>/dev/null)" ]; then
-    mkdir -p "$L11_PATH/tests/manual"
-    cp tests_l11_reference/manual/test_*.py "$L11_PATH/tests/manual/"
+clone_pinned() {
+  local repo="$1" sha="$2" dest="$3"
+  if [ ! -d "$dest/.git" ]; then
+    git init "$dest"
+    git -C "$dest" remote add origin "$repo"
+    git -C "$dest" fetch --depth 1 origin "$sha"
+    git -C "$dest" checkout --detach FETCH_HEAD
   fi
-  if [ -z "$(find "$L11_PATH/tests/generated" -name 'test_*.py' 2>/dev/null)" ]; then
-    mkdir -p "$L11_PATH/tests/generated"
-    cp tests_l11_reference/generated/test_*.py "$L11_PATH/tests/generated/"
-  fi
-fi
-
-if [ -n "${OPENROUTER_API_KEY:-}" ]; then
-  LLM_PROVIDER="${LLM_PROVIDER:-openrouter}"
-  LLM_MODEL="${LLM_MODEL:-anthropic/claude-haiku-5.5}"
-elif [ -n "${ANTHROPIC_API_KEY:-}" ]; then
-  LLM_PROVIDER="${LLM_PROVIDER:-anthropic}"
-  LLM_MODEL="${LLM_MODEL:-claude-haiku-5-5}"
-elif [ -n "${OPENAI_API_KEY:-}" ]; then
-  LLM_PROVIDER="${LLM_PROVIDER:-openai}"
-  LLM_MODEL="${LLM_MODEL:-gpt-5-mini}"
-else
-  LLM_PROVIDER="${LLM_PROVIDER:-mock}"
-  LLM_MODEL="${LLM_MODEL:-}"
-fi
-
+  test "$(git -C "$dest" rev-parse HEAD)" = "$sha"
+}
+clone_pinned https://github.com/sergeytkachenko/paypilot-stand-shared.git "$STAND_SHA" "$STAND_PATH"
+clone_pinned https://github.com/Dmitriy004/paypilot-hw10-ai-adoption-resit.git "$L11_SHA" "$L11_PATH"
+test -f "$L11_PATH/tests/manual/test_fx_manual.py"
+test -f "$L11_PATH/tests/generated/test_fx_generated.py"
+if [ "$mode" = "--prepare-only" ]; then exit 0; fi
+test "$mode" = "--start"
+: "${OPENAI_API_KEY:?Repository secret OPENAI_API_KEY is required; mock is forbidden}"
+umask 077
 cat > "$STAND_PATH/.env" <<EOF
-PROFILE=${PROFILE:-clean}
+PROFILE=clean
 DEFECTS=
 CLOCK_OVERRIDE=${CLOCK_OVERRIDE:-2026-09-15T10:00:00Z}
-LLM_PROVIDER=${LLM_PROVIDER}
-LLM_MODEL=${LLM_MODEL}
-OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
-ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
-OPENAI_API_KEY=${OPENAI_API_KEY:-}
+LLM_PROVIDER=openai
+LLM_MODEL=gpt-5-mini-2025-08-07
+OPENAI_API_KEY=${OPENAI_API_KEY}
+TRACE_CAPTURE_CONTENT=1
 EOF
-
 docker compose -f "$STAND_PATH/docker-compose.yml" --project-directory "$STAND_PATH" up -d --build stand
-
-for attempt in $(seq 1 40); do
-  if curl -fsS http://localhost:8000/health >/dev/null 2>&1; then
-    break
-  fi
+for attempt in $(seq 1 60); do
+  if curl --fail --silent http://localhost:8000/health > /dev/null; then break; fi
   sleep 2
 done
-
-curl -fsS http://localhost:8000/health
-echo ""
-docker exec paypilot-stand-stand-1 python scripts/doctor.py || true
+curl --fail --silent http://localhost:8000/health
+printf '\n'
