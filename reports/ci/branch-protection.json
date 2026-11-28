@@ -1,0 +1,38 @@
+{
+  "required_status_checks": {
+    "url": "https://api.github.com/repos/Dmitriy004/paypilot-hw12-ci-quality-gate/branches/main/protection/required_status_checks",
+    "strict": true,
+    "contexts": [
+      "daily"
+    ],
+    "contexts_url": "https://api.github.com/repos/Dmitriy004/paypilot-hw12-ci-quality-gate/branches/main/protection/required_status_checks/contexts",
+    "checks": [
+      {
+        "context": "daily",
+        "app_id": 15368
+      }
+    ]
+  },
+  "enforce_admins": true,
+  "required_pull_request_reviews": {
+    "url": "https://api.github.com/repos/Dmitriy004/paypilot-hw12-ci-quality-gate/branches/main/protection/required_pull_request_reviews",
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": false,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0
+  },
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "required_conversation_resolution": true,
+  "actions_permissions": {
+    "enabled": true,
+    "allowed_actions": "selected",
+    "selected_actions_url": "https://api.github.com/repositories/1476061273/actions/permissions/selected-actions",
+    "sha_pinning_required": false
+  },
+  "selected_actions": {
+    "github_owned_allowed": true,
+    "patterns_allowed": [],
+    "verified_allowed": false
+  }
+}

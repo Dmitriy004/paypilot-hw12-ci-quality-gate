@@ -1,0 +1,101 @@
+{
+  "conclusion": "failure",
+  "databaseId": 46200139509,
+  "event": "pull_request",
+  "headSha": "bdf18914bbe701af9cb0f36125690b06fde53240",
+  "jobs": [
+    {
+      "completedAt": "2026-11-28T23:08:39Z",
+      "conclusion": "failure",
+      "databaseId": 141150257874,
+      "name": "daily",
+      "startedAt": "2026-11-28T23:08:42Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare pinned dependencies (no secrets)",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Smoke check (--dry-run)",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Start pinned stand (agent secret only)",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "failure",
+          "name": "Run eval gate (daily)",
+          "number": 6,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Validate aggregate report and traces",
+          "number": 7,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Upload eval report",
+          "number": 8,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 16,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46200139509/job/141150257874"
+    },
+    {
+      "completedAt": "2026-11-28T23:08:39Z",
+      "conclusion": "skipped",
+      "databaseId": 141150259493,
+      "name": "release",
+      "startedAt": "2026-11-28T23:08:40Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46200139509/job/141150259493"
+    },
+    {
+      "completedAt": "2026-11-28T23:08:39Z",
+      "conclusion": "skipped",
+      "databaseId": 141150259552,
+      "name": "deploy",
+      "startedAt": "2026-11-28T23:08:40Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46200139509/job/141150259552"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46200139509"
+}

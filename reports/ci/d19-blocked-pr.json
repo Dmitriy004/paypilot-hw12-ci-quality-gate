@@ -1,0 +1,41 @@
+{
+  "baseRefName": "main",
+  "headRefOid": "bdf18914bbe701af9cb0f36125690b06fde53240",
+  "mergeStateStatus": "BLOCKED",
+  "number": 2,
+  "state": "OPEN",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-28T23:16:32Z",
+      "conclusion": "FAILURE",
+      "detailsUrl": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46200139509/job/141150257874",
+      "name": "daily",
+      "startedAt": "2026-11-28T23:08:42Z",
+      "status": "COMPLETED",
+      "workflowName": "eval-gate"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-28T23:08:39Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46200139509/job/141150259493",
+      "name": "release",
+      "startedAt": "2026-11-28T23:08:40Z",
+      "status": "COMPLETED",
+      "workflowName": "eval-gate"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-28T23:08:39Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46200139509/job/141150259552",
+      "name": "deploy",
+      "startedAt": "2026-11-28T23:08:40Z",
+      "status": "COMPLETED",
+      "workflowName": "eval-gate"
+    }
+  ],
+  "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/pull/2",
+  "screenshot_sha256": "e3cbf5cbe0a8486c9c5db5ede492f1a15f5e202b93ffe6ff6817325c2b6f89a3"
+}

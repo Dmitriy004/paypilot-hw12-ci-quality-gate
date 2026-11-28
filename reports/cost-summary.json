@@ -1,0 +1,137 @@
+{
+  "scope": "Six completed experimental runs: local clean, three clean CI runs including preserved failure, D19 CI and local release. Later documentation/publication validation CI is an additional operational run, excluded from these experiment totals and visible separately in Actions.",
+  "pricing_source": "https://developers.openai.com/api/docs/pricing",
+  "pricing_checked": "2026-11-28",
+  "usd_per_million": {
+    "input": 0.25,
+    "cached_input": 0.025,
+    "output": 2
+  },
+  "model": "gpt-5-mini-2025-08-07",
+  "method": "Unique llm.call span_id, sum usage; cache charged once; reasoning already included in output. Every phase reconciles trace totals to runner aggregate.",
+  "raw_zero_cost_note": "Unmodified stand pricing table lacks this model; raw $0 is unpriced, not free.",
+  "billing_reconciled": false,
+  "budget_usd": 1,
+  "runs": [
+    {
+      "phase": "local-clean",
+      "report": "reports/local/run-clean.json",
+      "report_sha256": "e8cb7988537ecf16a832ca94f52b616b110855bf42571d53f374982293d71a92",
+      "github_run_id": null,
+      "chat_requests": 30,
+      "llm_calls": 100,
+      "input_tokens": 148195,
+      "cached_input_tokens": 91264,
+      "output_tokens": 38403,
+      "tokens_total": 186598,
+      "standard_tariff_estimate_usd": 0.09332035,
+      "raw_report_cost_usd": 0.0,
+      "request_models": [
+        "gpt-5-mini-2025-08-07"
+      ],
+      "trace_token_totals_match_report": true
+    },
+    {
+      "phase": "ci-clean-initial",
+      "report": "reports/ci/run-clean-initial.json",
+      "report_sha256": "99b1111f2fe9d90d29330a27b01681f77fe33274d8fb74d95e27931dded46acf",
+      "github_run_id": 46197887655,
+      "chat_requests": 30,
+      "llm_calls": 92,
+      "input_tokens": 133532,
+      "cached_input_tokens": 80512,
+      "output_tokens": 37460,
+      "tokens_total": 170992,
+      "standard_tariff_estimate_usd": 0.0901878,
+      "raw_report_cost_usd": 0.0,
+      "request_models": [
+        "gpt-5-mini-2025-08-07"
+      ],
+      "trace_token_totals_match_report": true
+    },
+    {
+      "phase": "ci-clean-wording-failure",
+      "report": "reports/ci/run-clean-wording-failure.json",
+      "report_sha256": "6463b5346566fe9ab0fc25dbdea3d2e881f3418e9aa801a5e664613c5af9fb00",
+      "github_run_id": 46198333457,
+      "chat_requests": 30,
+      "llm_calls": 95,
+      "input_tokens": 140588,
+      "cached_input_tokens": 96000,
+      "output_tokens": 42899,
+      "tokens_total": 183487,
+      "standard_tariff_estimate_usd": 0.099345,
+      "raw_report_cost_usd": 0.0,
+      "request_models": [
+        "gpt-5-mini-2025-08-07"
+      ],
+      "trace_token_totals_match_report": true
+    },
+    {
+      "phase": "local-release",
+      "report": "reports/release/run-local.json",
+      "report_sha256": "e24154bafb4c19eb02b4a5403f887f05de2504ffc00da02af071515e7f2de57d",
+      "github_run_id": null,
+      "chat_requests": 35,
+      "llm_calls": 82,
+      "input_tokens": 129068,
+      "cached_input_tokens": 78720,
+      "output_tokens": 40180,
+      "tokens_total": 169248,
+      "standard_tariff_estimate_usd": 0.094915,
+      "raw_report_cost_usd": 0.0,
+      "request_models": [
+        "gpt-5-mini-2025-08-07"
+      ],
+      "trace_token_totals_match_report": true
+    },
+    {
+      "phase": "ci-clean-replication",
+      "report": "reports/ci/run-clean.json",
+      "report_sha256": "8d9465ff641e12e6c84b3f33d8300024d85ffa19055c26bf64bd33dcbd5e5f9b",
+      "github_run_id": 46199368909,
+      "chat_requests": 30,
+      "llm_calls": 97,
+      "input_tokens": 142681,
+      "cached_input_tokens": 91904,
+      "output_tokens": 40256,
+      "tokens_total": 182937,
+      "standard_tariff_estimate_usd": 0.09550385,
+      "raw_report_cost_usd": 0.0,
+      "request_models": [
+        "gpt-5-mini-2025-08-07"
+      ],
+      "trace_token_totals_match_report": true
+    },
+    {
+      "phase": "ci-D19",
+      "report": "reports/ci/run-red.json",
+      "report_sha256": "7511af2f3197037188f861efd193e525814eee01277045ff1044cdca3efc1e17",
+      "github_run_id": 46200139509,
+      "chat_requests": 30,
+      "llm_calls": 93,
+      "input_tokens": 136914,
+      "cached_input_tokens": 90240,
+      "output_tokens": 37878,
+      "tokens_total": 174792,
+      "standard_tariff_estimate_usd": 0.0896805,
+      "raw_report_cost_usd": 0.0,
+      "request_models": [
+        "gpt-5-mini-2025-08-07"
+      ],
+      "trace_token_totals_match_report": true
+    }
+  ],
+  "totals": {
+    "chat_requests": 185,
+    "llm_calls": 559,
+    "standard_tariff_estimate_usd": 0.5629525
+  },
+  "local_judge": {
+    "requests": 5,
+    "token_charge_usd": 0,
+    "hardware_electricity_not_estimated": true
+  },
+  "usage_ledger": "reports/usage-spans.jsonl",
+  "usage_ledger_sha256": "b72f9a40b0f0ba0ef3889697468ba5b9b62e4c1b89377831d6c21b313f8bb2c2"
+}

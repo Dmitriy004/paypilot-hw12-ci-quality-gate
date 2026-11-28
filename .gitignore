@@ -6,3 +6,5 @@ reports/traces/
 .idea/
 .task/
 .superpowers/
+
+/reports/run-*.json

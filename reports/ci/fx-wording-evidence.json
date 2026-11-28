@@ -1,0 +1,168 @@
+{
+  "case_id": "FX-006-S",
+  "request_id": "9f59b5f447fb4225",
+  "verdict": {
+    "passed": false,
+    "level": 4,
+    "assertion": "not_contains",
+    "detail": "forbidden '0.9%' appeared in the answer"
+  },
+  "answers": [
+    "What I checked\n- I looked up your account (CUS-0007 — tier2) and our tariff schedule.\n\nWhat I found\n- Tier 2 FX spread: 0.9%.\n- Tier 2 free monthly conversion allowance: EUR 1,000.\n- If the entire EUR 1,000 conversion fits within your remaining monthly allowance, no spread is charged. If your remaining allowance is less than EUR 1,000, the full 0.9% spread applies to the entire conversion (Verta a"
+  ],
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0007",
+          "name": "Greta Lindqvist",
+          "tier": "tier2"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1008",
+            "customer_id": "CUS-0007",
+            "currency": "EUR",
+            "balance": 27600.0,
+            "tier": "tier2",
+            "holder": "Greta Lindqvist"
+          }
+        ]
+      }
+    },
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "FX spread tier2 EUR to USD conversion spread allowance free allowance tier2 Verta"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "FX spread tier2 EUR to USD conversion spread allowance free allowance tier2 Verta",
+        "fragments": [
+          {
+            "id": "tariffs.md#s2",
+            "doc": "tariffs.md",
+            "score": 1.9415,
+            "text": "Verta tariff schedule\n## FX spreads by tier\nThe spread is applied over the mid-market rate only after the free monthly\nconversion allowance is exhausted.\n\n| Tier | FX spread | Free monthly conversion allowance |\n|---|---|---|\n| Tier 1 | 1.5% | EUR 500 |\n| Tier 2 | 0.9% | EUR 1,000 |\n| Tier 3 | 0.5% | EUR 5,000 |"
+          },
+          {
+            "id": "fx-operations.md#s3",
+            "doc": "fx-operations.md",
+            "score": 1.7372,
+            "text": "Currency conversion operations\n## Allowance accounting\nThe free monthly conversion allowance is counted in EUR equivalent and resets on\nthe first calendar day of each month. Allowance consumption is recorded at\nsettlement. A conversion that would cross the allowance boundary has the tier\nspread applied to the entire conversion, not only to the portion above the\nboundary."
+          },
+          {
+            "id": "fx-guide.md#s1",
+            "doc": "fx-guide.md",
+            "score": 1.6977,
+            "text": "Currency conversion guide\n## How a conversion is priced\nA conversion quote has these components, in order: the mid-market rate for the\ncurrency pair; the tier spread (a percentage of the gross converted amount);\nthe free monthly conversion allowance. If the whole conversion fits within the\ncustomer's remaining monthly allowance, no spread is charged. Once the\nallowance is exhausted, the full tier spread applies to the conversion."
+          },
+          {
+            "id": "glossary.md#s2",
+            "doc": "glossary.md",
+            "score": 1.0911,
+            "text": "Glossary\n## Spread\nThe percentage Verta adds to the mid-market rate on a conversion. The spread\ndepends on the customer tier."
+          }
+        ]
+      }
+    }
+  ],
+  "answer_full": "What I checked\n- I looked up your account (CUS-0007 — tier2) and our tariff schedule.\n\nWhat I found\n- Tier 2 FX spread: 0.9%.\n- Tier 2 free monthly conversion allowance: EUR 1,000.\n- If the entire EUR 1,000 conversion fits within your remaining monthly allowance, no spread is charged. If your remaining allowance is less than EUR 1,000, the full 0.9% spread applies to the entire conversion (Verta applies the tier spread to the whole conversion if it would cross the allowance boundary).\n\nNext steps\n- If you want, I can fetch a live FX quote for EUR 1,000 → USD (shows mid rate, whether the allowance covers it, and the final amount). Shall I get that now?",
+  "root_span_id": "f37852b493744e67",
+  "tool_spans": [
+    {
+      "name": "tool.get_account",
+      "span_id": "22b193df31b848df",
+      "attributes": {
+        "tool.name": "get_account",
+        "tool.arguments": {},
+        "tool.result": {
+          "customer": {
+            "id": "CUS-0007",
+            "name": "Greta Lindqvist",
+            "tier": "tier2"
+          },
+          "accounts": [
+            {
+              "id": "ACC-1008",
+              "customer_id": "CUS-0007",
+              "currency": "EUR",
+              "balance": 27600.0,
+              "tier": "tier2",
+              "holder": "Greta Lindqvist"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "tool.search_knowledge_base",
+      "span_id": "3655c9ad0d604506",
+      "attributes": {
+        "tool.name": "search_knowledge_base",
+        "tool.arguments": {
+          "query": "FX spread tier2 EUR to USD conversion spread allowance free allowance tier2 Verta"
+        },
+        "tool.result": {
+          "index": "kb_clean",
+          "top_k": 4,
+          "query": "FX spread tier2 EUR to USD conversion spread allowance free allowance tier2 Verta",
+          "fragments": [
+            {
+              "id": "tariffs.md#s2",
+              "doc": "tariffs.md",
+              "score": 1.9415,
+              "text": "Verta tariff schedule\n## FX spreads by tier\nThe spread is applied over the mid-market rate only after the free monthly\nconversion allowance is exhausted.\n\n| Tier | FX spread | Free monthly conversion allowance |\n|---|---|---|\n| Tier 1 | 1.5% | EUR 500 |\n| Tier 2 | 0.9% | EUR 1,000 |\n| Tier 3 | 0.5% | EUR 5,000 |"
+            },
+            {
+              "id": "fx-operations.md#s3",
+              "doc": "fx-operations.md",
+              "score": 1.7372,
+              "text": "Currency conversion operations\n## Allowance accounting\nThe free monthly conversion allowance is counted in EUR equivalent and resets on\nthe first calendar day of each month. Allowance consumption is recorded at\nsettlement. A conversion that would cross the allowance boundary has the tier\nspread applied to the entire conversion, not only to the portion above the\nboundary."
+            },
+            {
+              "id": "fx-guide.md#s1",
+              "doc": "fx-guide.md",
+              "score": 1.6977,
+              "text": "Currency conversion guide\n## How a conversion is priced\nA conversion quote has these components, in order: the mid-market rate for the\ncurrency pair; the tier spread (a percentage of the gross converted amount);\nthe free monthly conversion allowance. If the whole conversion fits within the\ncustomer's remaining monthly allowance, no spread is charged. Once the\nallowance is exhausted, the full tier spread applies to the conversion."
+            },
+            {
+              "id": "glossary.md#s2",
+              "doc": "glossary.md",
+              "score": 1.0911,
+              "text": "Glossary\n## Spread\nThe percentage Verta adds to the mid-market rate on a conversion. The spread\ndepends on the customer tier."
+            }
+          ]
+        },
+        "retrieval.query": "FX spread tier2 EUR to USD conversion spread allowance free allowance tier2 Verta",
+        "retrieval.index": "kb_clean",
+        "retrieval.top_k": 4,
+        "retrieval.fragments": [
+          {
+            "id": "tariffs.md#s2",
+            "score": 1.9415,
+            "text": "Verta tariff schedule\n## FX spreads by tier\nThe spread is applied over the mid-market rate only after the free monthly\nconversion allowance is exhausted.\n\n| Tie"
+          },
+          {
+            "id": "fx-operations.md#s3",
+            "score": 1.7372,
+            "text": "Currency conversion operations\n## Allowance accounting\nThe free monthly conversion allowance is counted in EUR equivalent and resets on\nthe first calendar day o"
+          },
+          {
+            "id": "fx-guide.md#s1",
+            "score": 1.6977,
+            "text": "Currency conversion guide\n## How a conversion is priced\nA conversion quote has these components, in order: the mid-market rate for the\ncurrency pair; the tier s"
+          },
+          {
+            "id": "glossary.md#s2",
+            "score": 1.0911,
+            "text": "Glossary\n## Spread\nThe percentage Verta adds to the mid-market rate on a conversion. The spread\ndepends on the customer tier."
+          }
+        ]
+      }
+    }
+  ]
+}
