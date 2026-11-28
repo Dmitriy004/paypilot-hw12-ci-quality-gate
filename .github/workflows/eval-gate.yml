@@ -16,7 +16,7 @@ permissions:
   contents: read
 concurrency:
   group: eval-gate-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 env:
   CLOCK_OVERRIDE: "2026-09-15T10:00:00Z"
   SET: l03
@@ -43,6 +43,9 @@ jobs:
         run: bash scripts/ci_bootstrap_stand.sh --start
       - name: Run eval gate (daily)
         run: docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean -e DEFECTS eval
+      - name: Validate aggregate report and traces
+        if: always()
+        run: python scripts/check_ci_report.py
       - name: Upload eval report
         if: always()
         uses: actions/upload-artifact@v4
