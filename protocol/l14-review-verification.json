@@ -1,0 +1,22 @@
+{
+  "model_forwarding": {
+    "before": "gpt-4.1-mini-2025-04-14 despite shellcanary",
+    "after": "test-snapshot-forwarding"
+  },
+  "non_disposable_path_guard": {
+    "before_exit": 0,
+    "after_exit": 2,
+    "reason": "Refusing system patch outside disposable L14 stand clone"
+  },
+  "b5_evidence": "protocol/l14-b5-stale.diff",
+  "privileged_processes": "immutable triage step has only model key; separate gh comment step has GH_TOKEN and no model key",
+  "no_model_calls": true,
+  "owned_disposable_clone_prepare_exit_codes": [
+    0,
+    0
+  ],
+  "patch_idempotent": true,
+  "windows_path_normalization": "cygpath -u before realpath; native C:\\ path accepted only for disposable clone",
+  "artifact_projection_test": "RED1failure -> GREEN1pass; fullsuite26pass",
+  "review_findings": "P1pathguard, P1tokenisolation, P2modelpassing, P2B5publicevidence, P2artifactprojection addressed; raw firstD19CIartifact retained as original synthetictrace ratherthanclaimingsanitized"
+}

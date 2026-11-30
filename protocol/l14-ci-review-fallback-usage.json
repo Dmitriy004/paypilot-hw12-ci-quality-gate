@@ -1,0 +1,26 @@
+{
+  "calls": [
+    {
+      "response_id": "chatcmpl-Eq2pzrAfwQQwMFco8qUNdip2oxEDM",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "input_tokens": 2982,
+      "cached_input_tokens": 0,
+      "output_tokens": 41,
+      "elapsed_s": 1.971,
+      "standard_tariff_usd": 0.0012583999999999998,
+      "request_sha256": "f2416f7829964fc957f0a7b23c5b0155aca61c3774d9df30a5cfcfb08d54b19a"
+    },
+    {
+      "response_id": "chatcmpl-Eq2q1yuSUDJoUkMfQmSGUzwblAzZi",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "input_tokens": 2806,
+      "cached_input_tokens": 0,
+      "output_tokens": 159,
+      "elapsed_s": 2.792,
+      "standard_tariff_usd": 0.0013768000000000003,
+      "request_sha256": "661e329a05184cd04c1a86177641ff9a3a12bb5a892c8fd0f1bd79738b61a664"
+    }
+  ],
+  "standard_tariff_usd": 0.0026352,
+  "scope": "local fallback on prompt-free syntheticCI projection, outside sixbuildmeasure"
+}

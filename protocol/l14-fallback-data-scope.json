@@ -1,0 +1,31 @@
+{
+  "source_artifact": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46510286840",
+  "source_seed": "https://github.com/sergeytkachenko/paypilot-stand-shared/blob/74f1995ca8e8e64e4526e374535c2c4e71a2bde1/app/seed.py",
+  "payload_shape": [
+    "build_id",
+    "case_id",
+    "failure_detail",
+    "evidence",
+    "pr_context",
+    "report_meta",
+    "failing_cases",
+    "traces"
+  ],
+  "trace_projection_fields": [
+    "case_id",
+    "tool_calls"
+  ],
+  "full_llm_prompts_forwarded": false,
+  "credentials_forwarded_as_payload": false,
+  "all_identifiers_are_public_fictional_seed": [
+    "ACC-1005",
+    "CUS-0004",
+    "TX-0401",
+    "TX-0402",
+    "TX-0403"
+  ],
+  "serialized_context_sha256": "93d64194c78b3aa2b3766512675832a0698997e91994f8efeaf11eac0a4b48ab",
+  "serialized_context_bytes": 10288,
+  "destination": "OpenAI API, authorized L14 triage withgpt-4.1-mini-2025-04-14",
+  "note": "actual serializer reads only tool_calls from prompt-free trace projections and failing synthetic benchmark answers; no arbitrary trace tree forwarded."
+}

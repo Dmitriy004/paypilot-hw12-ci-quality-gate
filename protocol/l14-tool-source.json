@@ -7,5 +7,5 @@
     "ci-agent-self-healing.template.md": "800934fc3734088b565bd8584a03fe8dbe3631261b03e0274435456668cfc95e",
     "Makefile": "058b1a7e5b68be4cfecbe7855a5db65fa2f8208943c401a5bdf1e66433e5b9a5"
   },
-  "note": "Makefile release model retained at existing L13 qwen2.5:3b; no reference builds, labels or proposals imported."
+  "note": "Makefile release model corrected from inherited7b to existing L13 policy/CI3b; imported triage/heal/scorer unchanged. No reference builds, labels or proposals imported."
 }
