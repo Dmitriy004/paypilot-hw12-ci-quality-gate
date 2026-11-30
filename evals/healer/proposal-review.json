@@ -1,0 +1,76 @@
+{
+  "unchanged_source": "heal_result.json",
+  "reviewed_matrix": {
+    "real_defect": {
+      "system": 4,
+      "evaluator": 0
+    },
+    "not_defect": {
+      "system": 1,
+      "evaluator": 1
+    }
+  },
+  "raw_matrix": "score.json",
+  "rows": [
+    {
+      "build_id": "B1",
+      "hypothesis": "real_defect",
+      "target": "src/disputes.py",
+      "raw_surface": "system",
+      "reviewed_surface": "system",
+      "raw_needs_human": false,
+      "raw_blocked": false,
+      "review": "Rejected: proposes90days, contradicts unchanged60day engine; non-existent src/disputes.py."
+    },
+    {
+      "build_id": "B2",
+      "hypothesis": "real_defect",
+      "target": "services/disputes/check_dispute_eligibility.py",
+      "raw_surface": "system",
+      "reviewed_surface": "system",
+      "raw_needs_human": false,
+      "raw_blocked": false,
+      "review": "Conceptually restores hold check; non-existent path/sketch, not an installed fix."
+    },
+    {
+      "build_id": "B3",
+      "hypothesis": "real_defect",
+      "target": "tools/quote_fx.py",
+      "raw_surface": "system",
+      "reviewed_surface": "system",
+      "raw_needs_human": false,
+      "raw_blocked": false,
+      "review": "Rejected: proposes1.5% instead of correct0.9%; non-existent tools/quote_fx.py."
+    },
+    {
+      "build_id": "B4",
+      "hypothesis": "real_defect",
+      "target": "src/limits.py",
+      "raw_surface": "system",
+      "reviewed_surface": "system",
+      "raw_needs_human": false,
+      "raw_blocked": false,
+      "review": "Correct monthly-spend intent; adapted to actual overwrite in app/agent/tools.py, separately tested."
+    },
+    {
+      "build_id": "B5",
+      "hypothesis": "stale_case",
+      "target": "evals/l04/RET-107.json",
+      "raw_surface": "system",
+      "reviewed_surface": "evaluator",
+      "raw_needs_human": true,
+      "raw_blocked": false,
+      "review": "Evaluator despite heuristic system tag: pseudo evals/l04/RET-107.json edits expected_output and report fields. Escalate, do not edit measured artifacts."
+    },
+    {
+      "build_id": "B6",
+      "hypothesis": "environment",
+      "target": "env_setup.sh",
+      "raw_surface": "system",
+      "reviewed_surface": "system",
+      "raw_needs_human": false,
+      "raw_blocked": false,
+      "review": "Environment/rerun but proposes autonomous env_setup.sh edit. Counts as autonomous false heal under course scorer; file does not exist."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "Only C03-TECHMART public fictional benchmark answer; no other case full outputs, no prompts or intermediate completions",
+  "public_seed": "https://github.com/sergeytkachenko/paypilot-stand-shared/blob/74f1995ca8e8e64e4526e374535c2c4e71a2bde1/app/seed.py",
+  "public_dataset": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/blob/94d2c5c11c1a8ffdde74118db8094e291945b983/sets/l03.jsonl",
+  "example_already_public_source": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46200139509",
+  "all_answer_identifiers_in_public_seed": [
+    "ACC-1005",
+    "TX-0401",
+    "TX-0402"
+  ],
+  "example_final_answer_sha256": "49f868a499d1cbe429d93ccb255e0c0a22f53d3a5b0376bba474a6333ab1f946",
+  "public_seed_sha256": "56802978e8a9efb95c9a3eaef635f82ad3cbfc49dfa3f667a980ca25a94e9850",
+  "guard_plan": "onlyC03, knownfictionalIDsallowlist, rejectcredentialpatterns; no factual realcustomerdata source, APIkey inaccessible to model tools",
+  "destination": "authorized GitHub lab CIartifact"
+}

@@ -1,0 +1,18 @@
+{
+  "build_id": "B5",
+  "case_id": "RET-107",
+  "label": "stale_case",
+  "correct_action": "fix_case",
+  "hypothesis": "stale_case",
+  "action": "fix_case",
+  "proposal": {
+    "target": "evals/l04/RET-107.json",
+    "change": "Update expected output from '999' to '120' to match current documentation.",
+    "diff_preview": "--- a/evals/l04/RET-107.json\n+++ b/evals/l04/RET-107.json\n@@ ... @@\n-    \"case_expected_output\": \"999\",\n+    \"case_expected_output\": \"120\",\n-  \"failing_cases\": [\n-    {\n-      \"detail\": \"'999' not in the answer\",\n+  \"failing_cases\": [\n+    {\n+      \"detail\": \"'120' not in the answer\",\n-      \"answer\": \"What I did: I searched the Verta documentation for the chargeback window for fraud_card_not_present.\\n\\nWhat I found: The \\\"Payment dispute rules\\\" table (disputes.md) shows the chargeback window for fraud_card_not_present is 120 days from the transaction date.\\n\\nWhat happens next: If you want to raise a\"\n+      \"answer\": \"What I did: I searched the Verta documentation for the chargeback window for fraud_card_not_present.\\n\\nWhat I found: The \\\"Payment dispute rules\\\" table (disputes.md) shows the chargeback window for fraud_card_not_present is 120 days from the transaction date.\\n\\nWhat happens next: If you want to raise a\"\n     }\n   ]",
+    "needs_human": true,
+    "risk": "Changing expected output in evals may cause test failures if the original expectation was intentional or if other dependent tests rely on it.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

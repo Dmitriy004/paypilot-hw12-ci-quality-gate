@@ -1,0 +1,40 @@
+{
+  "proposal": "evals/healer/proposals/B4.md",
+  "mapping": "Healer guessed src/limits.py and non-existent expression. Real fault is D22 overwriting correct engine result in app/agent/tools.py. Reviewed equivalent removes only the overwrite; engines, oracles and dataset unchanged.",
+  "patch": "patches/l14-monthly-limit.patch",
+  "stand_base": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "red_report": "evals/healer/red_builds/B4/run-20261130T203920Z.json",
+  "green_report": "evals/healer/fix_validation/run-20261130T205259Z.json",
+  "same_set_hash": "58cbf5298e36",
+  "same_profile": "clean+D22",
+  "same_agent_model": "gpt-5-mini-2025-08-07",
+  "system_regression": {
+    "before": {
+      "passed": 1,
+      "failed": 1,
+      "failure": "95086.0 != 964666.0",
+      "legitimate_clean": "PASS"
+    },
+    "after": {
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "patch_applied_to_old_stand_checkout": false,
+  "public_ci": {
+    "run_id": 46513729885,
+    "head": "b58017cdfa1765a4c2c15c524c904e41bfa96d0b",
+    "daily": "success",
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "elapsed_s": 540.8,
+    "set_hash": "8b5c08a35d3a",
+    "offline_tests": 26,
+    "system_controls": 2,
+    "artifact_id": 15425890361,
+    "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46513729885",
+    "pr": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/pull/5",
+    "merged": false
+  }
+}

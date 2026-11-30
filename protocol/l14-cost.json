@@ -1,0 +1,69 @@
+{
+  "scope": "All L14 usage through failed publicationCI46516022023; bounded diagnostic replication preregistered2361b20 not yet called. HistoricalB1excluded.",
+  "pricing_source": "https://developers.openai.com/api/docs/pricing",
+  "checked_on": "2026-11-30",
+  "rows": [
+    {
+      "phase": "B2-B6collection",
+      "chat_calls": 5,
+      "llm_calls": 17,
+      "standard_tariff_usd": 0.01496165
+    },
+    {
+      "phase": "CIred46510286840",
+      "chat_calls": 30,
+      "llm_calls": 94,
+      "standard_tariff_usd": 0.093925
+    },
+    {
+      "phase": "local_B4_fix",
+      "chat_calls": 1,
+      "llm_calls": 3,
+      "standard_tariff_usd": 0.0014813500000000002
+    },
+    {
+      "phase": "sixbuild_triage_heal",
+      "chat_calls": 0,
+      "llm_calls": 12,
+      "standard_tariff_usd": 0.0090492
+    },
+    {
+      "phase": "CIreview_localfallback",
+      "chat_calls": 0,
+      "llm_calls": 2,
+      "standard_tariff_usd": 0.0026352
+    },
+    {
+      "phase": "CIgreen46513729885",
+      "chat_calls": 30,
+      "llm_calls": 93,
+      "standard_tariff_usd": 0.09711335
+    },
+    {
+      "phase": "CIpublicationfailure46516022023",
+      "chat_calls": 30,
+      "llm_calls": 99,
+      "standard_tariff_usd": 0.10128179999999999
+    }
+  ],
+  "metered_standard_tariff_usd": 0.32044754999999997,
+  "unmetered_calls": [
+    {
+      "phase": "initialCItriage failedJSON",
+      "calls": 1,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "usage": "not emitted by upstream tool and not recoverable",
+      "conservative_budget_reserve_usd": 0.05
+    },
+    {
+      "phase": "publicationCItriage failedJSON",
+      "calls": 1,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "usage": "not emitted by upstream tool",
+      "conservative_budget_reserve_usd": 0.05
+    }
+  ],
+  "budget_usd": 1,
+  "billing_reconciled": false,
+  "known_plus_unmetered_reserve_usd": 0.42044755
+}

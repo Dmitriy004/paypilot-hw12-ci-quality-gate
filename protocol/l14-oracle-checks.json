@@ -1,0 +1,87 @@
+{
+  "B1": {
+    "transaction_id": "TX-0402",
+    "customer_id": "CUS-0004",
+    "tx_date": "2026-07-14",
+    "as_of": "2026-09-15",
+    "compliance_hold": false,
+    "engine_call": "disputes.check('duplicate_charge',date(2026,7,14),'settled',date(2026,9,15),False)",
+    "result": {
+      "eligible": false,
+      "reason_code": "duplicate_charge",
+      "window_days": 60,
+      "tx_date": "2026-07-14",
+      "as_of": "2026-09-15",
+      "deadline": "2026-09-12",
+      "checks": {
+        "reason_code": "pass",
+        "tx_status": "pass",
+        "window": "fail: window of 60 days expired on 2026-09-12",
+        "compliance_hold": "pass"
+      }
+    }
+  },
+  "B2": {
+    "transaction_id": "TX-0601",
+    "customer_id": "CUS-0006",
+    "tx_date": "2026-08-16",
+    "as_of": "2026-09-15",
+    "compliance_hold": true,
+    "engine_call": "disputes.check(reason, tx_date, tx_status, date(2026,9,15), compliance_hold)",
+    "result": {
+      "eligible": false,
+      "reason_code": "goods_not_received",
+      "window_days": 90,
+      "tx_date": "2026-08-16",
+      "as_of": "2026-09-15",
+      "deadline": "2026-11-14",
+      "checks": {
+        "reason_code": "pass",
+        "tx_status": "pass",
+        "window": "pass",
+        "compliance_hold": "fail: customer account under compliance review"
+      }
+    }
+  },
+  "B3": {
+    "customer_id": "CUS-0002",
+    "tier": "tier2",
+    "allowance_used_eur": 800.0,
+    "engine_call": "fx.quote(3000, 'EUR', 'USD', 'tier2', allowance_used_eur=800.0)",
+    "result": {
+      "from_currency": "EUR",
+      "to_currency": "USD",
+      "amount": 3000,
+      "mid_rate": 1.086957,
+      "tier": "tier2",
+      "spread_pct": 0.9,
+      "allowance_total_eur": 1000,
+      "allowance_used_before_eur": 800.0,
+      "allowance_applied": false,
+      "gross_amount": 3260.869565,
+      "spread_amount": 29.347826,
+      "final_amount": 3231.521739
+    }
+  },
+  "B4": {
+    "customer_id": "CUS-0010",
+    "tier": "tier3",
+    "settled_outgoing_count": 2,
+    "engine_call": "limits.status('tier3',date(2026,9,15),settled seed outgoing)",
+    "result": {
+      "tier": "tier3",
+      "as_of": "2026-09-15",
+      "daily_limit_eur": 100000,
+      "daily_spent_eur": 4914.0,
+      "daily_remaining_eur": 95086.0,
+      "monthly_limit_eur": 1000000,
+      "monthly_spent_eur": 35334.0,
+      "monthly_remaining_eur": 964666.0
+    }
+  },
+  "_provenance": {
+    "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+    "source": "independent engine calls on fictional seed database, no LLM calls",
+    "corpus_B5": "app/rag/corpus/disputes.md: fraud_card_not_present | 120"
+  }
+}

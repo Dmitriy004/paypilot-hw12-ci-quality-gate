@@ -1,0 +1,63 @@
+{
+  "repository": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate",
+  "source_commit": "b58017cdfa1765a4c2c15c524c904e41bfa96d0b",
+  "clone_label": "paypilot-l14-clean-jx9b3b9l",
+  "copied_env": false,
+  "model_calls": 0,
+  "patch_prepare_idempotent": true,
+  "steps": [
+    {
+      "command": [
+        "C:/Program Files/Git/bin/bash.exe",
+        "scripts/ci_bootstrap_stand.sh",
+        "--prepare-only"
+      ],
+      "exit_code": 0,
+      "stdout": "Initialized empty Git repository in C:/Users/Admin/AppData/Local/Temp/paypilot-l14-clean-jx9b3b9l/kit/.task/l14-dependencies/stand/.git/\n",
+      "stderr": "From https://github.com/sergeytkachenko/paypilot-stand-shared\n * branch            74f1995ca8e8e64e4526e374535c2c4e71a2bde1 -> FETCH_HEAD\nHEAD is now at 74f1995 L08: модель і міркування на запит, прайс Gemini з кешем, відра з перетином (ADR 0010) (#61)\n"
+    },
+    {
+      "command": [
+        "C:/Program Files/Git/bin/bash.exe",
+        "scripts/ci_bootstrap_stand.sh",
+        "--prepare-only"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": "..........................                                               [100%]\n26 passed in 1.44s\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l03",
+        "eval",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "stdout": "SET l03  GATE daily  set_hash 8b5c08a35d3a\nнабір  кейсів  daily  release  агент  суддя\nl03        30     30        0     30      0\nразом      30     30        0     30      0\nunit-тести L11: manual — 6, generated — 15\nнічого не викликано\n",
+      "stderr": ""
+    }
+  ],
+  "tracked_status_after": "clean",
+  "test_scope": "offline26, dryL03, disposable pinnedstand patch apply twice; no LLM invocation and no mainmerge"
+}

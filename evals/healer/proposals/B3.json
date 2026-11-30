@@ -1,0 +1,18 @@
+{
+  "build_id": "B3",
+  "case_id": "FX-002",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "tools/quote_fx.py",
+    "change": "Fix spread_pct for tier2 from 0.9 to 1.5 to match expected calculation.",
+    "diff_preview": "diff --git a/tools/quote_fx.py b/tools/quote_fx.py\n--- a/tools/quote_fx.py\n+++ b/tools/quote_fx.py\n@@ ...\n-    spread_pct = 0.009  # 0.9%\n+    spread_pct = 0.015  # 1.5%\n",
+    "needs_human": false,
+    "risk": "Incorrect spread_pct could cause wrong FX quote calculations for tier2 customers.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

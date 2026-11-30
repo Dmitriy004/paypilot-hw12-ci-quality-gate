@@ -1,0 +1,9 @@
+{
+  "forecast_commit": "c59f2df1e37968ab9fa531b63ab651009d565f13",
+  "labels_commit": "837c4165b1d7bfff3a348b51506d0de9d37135b3",
+  "labels_committed_at": "2026-11-30T21:49:00+01:00",
+  "first_api_response_created": "2026-11-30T20:50:35+00:00",
+  "proposals_commit": "0136de2492f41975388781c15b9b57e014015269",
+  "label_sha256": "eb0a6635f740c102cb94e5c35a017ed7b418020cbcffc580b9544668d51cee01",
+  "labels_before_first_model_response": true
+}

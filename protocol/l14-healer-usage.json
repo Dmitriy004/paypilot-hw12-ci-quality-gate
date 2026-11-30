@@ -1,0 +1,151 @@
+{
+  "source": "OpenAI response usage; standard pricing, not billing reconciliation",
+  "pricing": "https://developers.openai.com/api/docs/pricing",
+  "calls": [
+    {
+      "phase": "triage",
+      "response_id": "chatcmpl-Eq2cVSBl1XR5lgHjXVA2qQt5R7sYe",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071835,
+      "elapsed_s": 1.699,
+      "input_tokens": 2982,
+      "cached_input_tokens": 0,
+      "output_tokens": 41,
+      "standard_tariff_usd": 0.0012583999999999998,
+      "request_sha256": "6f827709c9e97c6e0cc60147e85a39e326b4d8252dd5a99eee5a35dfde689d6d"
+    },
+    {
+      "phase": "triage",
+      "response_id": "chatcmpl-Eq2cXiIzMTNZ0cARsELZDqc1lScxU",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071837,
+      "elapsed_s": 1.616,
+      "input_tokens": 1819,
+      "cached_input_tokens": 0,
+      "output_tokens": 46,
+      "standard_tariff_usd": 0.0008012000000000001,
+      "request_sha256": "f41c4f83e1d2427f2166a202fe960cb837f09b0b69f09c9f5a4e3e1745229e3f"
+    },
+    {
+      "phase": "triage",
+      "response_id": "chatcmpl-Eq2cYEJrNs5z5Q6R2pAGUtB6HmjHS",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071838,
+      "elapsed_s": 1.291,
+      "input_tokens": 1295,
+      "cached_input_tokens": 0,
+      "output_tokens": 55,
+      "standard_tariff_usd": 0.000606,
+      "request_sha256": "722bb981ce08cbaab26e311355d302cf60ed1d27a29d496caa33d7602915f41a"
+    },
+    {
+      "phase": "triage",
+      "response_id": "chatcmpl-Eq2caVxtz1Yo27kdYYkSlYNPm311i",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071840,
+      "elapsed_s": 1.364,
+      "input_tokens": 1187,
+      "cached_input_tokens": 0,
+      "output_tokens": 64,
+      "standard_tariff_usd": 0.0005772,
+      "request_sha256": "39d961035e64562e19fb1313ecf16d8ac3c7cfed2baca27890c630782b89f7db"
+    },
+    {
+      "phase": "triage",
+      "response_id": "chatcmpl-Eq2cbLnDq1C8sXWk26g97vVnPgEVO",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071841,
+      "elapsed_s": 1.225,
+      "input_tokens": 1184,
+      "cached_input_tokens": 0,
+      "output_tokens": 50,
+      "standard_tariff_usd": 0.0005536,
+      "request_sha256": "7b155607f033918f2883a1592a1b48869686c8e2b9840f17f6b4ebe708463d84"
+    },
+    {
+      "phase": "triage",
+      "response_id": "chatcmpl-Eq2ccGZPd1O5rgrnkpfU4eAiRpXwV",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071842,
+      "elapsed_s": 0.88,
+      "input_tokens": 634,
+      "cached_input_tokens": 0,
+      "output_tokens": 30,
+      "standard_tariff_usd": 0.0003016,
+      "request_sha256": "3888d60e95a7dbfd49fb2b7ae7fc3b375e8ecedf49c360bdcd78f20ff1b6dce4"
+    },
+    {
+      "phase": "heal",
+      "response_id": "chatcmpl-Eq2cdgZBgCSaqPkcqms4Gj6Dtjy41",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071843,
+      "elapsed_s": 2.702,
+      "input_tokens": 2806,
+      "cached_input_tokens": 0,
+      "output_tokens": 151,
+      "standard_tariff_usd": 0.001364,
+      "request_sha256": "be9d3cc8d0be90a745fe0d625beac9025ad0d8180d094e8813f0ad9a526851f2"
+    },
+    {
+      "phase": "heal",
+      "response_id": "chatcmpl-Eq2cgZQedsmP7ax0Fmi0qInLTDGbI",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071846,
+      "elapsed_s": 1.836,
+      "input_tokens": 1643,
+      "cached_input_tokens": 0,
+      "output_tokens": 136,
+      "standard_tariff_usd": 0.0008748000000000001,
+      "request_sha256": "03ac9a98b4481512741ee0c5229c5564370fe20db4a6e2f9d6fd7a4cfc5b325d"
+    },
+    {
+      "phase": "heal",
+      "response_id": "chatcmpl-Eq2cihs3W2wROgVFphTvl8WbynUZQ",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071848,
+      "elapsed_s": 2.261,
+      "input_tokens": 1119,
+      "cached_input_tokens": 0,
+      "output_tokens": 137,
+      "standard_tariff_usd": 0.0006668,
+      "request_sha256": "31efed22e809e8f0c470b55375f0f41e2cbcee9e3e34e212285dbd21d62c0c76"
+    },
+    {
+      "phase": "heal",
+      "response_id": "chatcmpl-Eq2ck58V5g8nNvXdLugpluKbrzMUM",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071850,
+      "elapsed_s": 2.199,
+      "input_tokens": 1011,
+      "cached_input_tokens": 0,
+      "output_tokens": 138,
+      "standard_tariff_usd": 0.0006252,
+      "request_sha256": "6b408e2daaec6d189b3afdaa5dfda351672b4d9277be9a0e46e7953414c69545"
+    },
+    {
+      "phase": "heal",
+      "response_id": "chatcmpl-Eq2cmEXg4LlQGR5CXAcCvs2XpD7Un",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071852,
+      "elapsed_s": 5.243,
+      "input_tokens": 1007,
+      "cached_input_tokens": 0,
+      "output_tokens": 360,
+      "standard_tariff_usd": 0.0009788,
+      "request_sha256": "a0505636ecd2837fcacfd9ebc491976df6fcd4d02d32f56270209c062d55a00b"
+    },
+    {
+      "phase": "heal",
+      "response_id": "chatcmpl-Eq2creo3k3WB4EYgaVBzzLX2bBsX4",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "created": 1796071857,
+      "elapsed_s": 2.564,
+      "input_tokens": 456,
+      "cached_input_tokens": 0,
+      "output_tokens": 162,
+      "standard_tariff_usd": 0.0004416,
+      "request_sha256": "12329f333c393e08596c8a6432fcbeeb6eb40e128cb0705ab9e099b9d788133c"
+    }
+  ],
+  "standard_tariff_usd": 0.0090492
+}
