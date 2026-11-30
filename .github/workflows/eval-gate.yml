@@ -92,3 +92,48 @@ jobs:
     steps:
       - name: Deployment dependency demonstration
         run: echo "Release gate passed; deployment placeholder only."
+
+  triage:
+    needs: daily
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: eval-report
+          path: reports
+      - name: Run CI triage review
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TRIAGE_MODEL: gpt-4.1-mini-2025-04-14
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mapfile -t REPORTS < <(find reports -maxdepth 1 -name 'run-*.json' -type f)
+          test "${#REPORTS[@]}" -eq 1
+          python3 evals/agent/triage.py review \
+            --report "${REPORTS[0]}" \
+            --run-id "$RUN_ID" \
+            --artifact-url "$RUN_URL" \
+            --pr-context "$PR_BODY" \
+            --out triage-comment.md
+          gh pr comment "$PR_NUMBER" --body-file triage-comment.md
+      - name: Retain triage comment
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: triage-comment
+          path: triage-comment.md
+          if-no-files-found: warn
+          retention-days: 90
