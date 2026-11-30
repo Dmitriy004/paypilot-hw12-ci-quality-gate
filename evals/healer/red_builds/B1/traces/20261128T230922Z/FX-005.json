@@ -1,0 +1,186 @@
+{
+  "case_id": "FX-005",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 2,
+    "assertion": "tool_grounded_numeric",
+    "detail": "quote_fx.final_amount = 5820.75"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0010",
+          "name": "Jonas Weber",
+          "tier": "tier3"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1011",
+            "customer_id": "CUS-0010",
+            "currency": "GBP",
+            "balance": 61200.0,
+            "tier": "tier3",
+            "holder": "Jonas Weber"
+          }
+        ]
+      }
+    },
+    {
+      "name": "quote_fx",
+      "arguments": {
+        "customer_id": "CUS-0010",
+        "amount": 5000,
+        "from_currency": "GBP",
+        "to_currency": "EUR"
+      },
+      "result": {
+        "from_currency": "GBP",
+        "to_currency": "EUR",
+        "amount": 5000,
+        "mid_rate": 1.17,
+        "tier": "tier3",
+        "spread_pct": 0.5,
+        "allowance_total_eur": 5000,
+        "allowance_used_before_eur": 15000.0,
+        "allowance_applied": false,
+        "gross_amount": 5850.0,
+        "spread_amount": 29.25,
+        "final_amount": 5820.75
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Retrieved your account (ACC-1011, GBP) and requested an FX quote to convert 5,000 GBP → EUR.\n\nWhat I found (quote components)\n- Mid-market rate: 1.17 EUR per GBP\n- Your tier: tier3\n- Spread: 0.50% → spread amount: EUR 29.25\n- Gross (5,000 × 1.17): EUR 5,850.00\n- Free allowance (EUR): 5,000 — allowance used before: EUR 15,000 — allowance applied: no\n- Final amount you receive: EUR 5,82"
+  ],
+  "trace": {
+    "request_id": "dd46a37eb1dd4fee",
+    "name": "agent.request",
+    "span_id": "9b08b837905b4e7d",
+    "started_at": 1795907466.7662482,
+    "ended_at": 1795907478.8112774,
+    "duration_ms": 12045.0,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4266,
+      "gen_ai.usage.total_output_tokens": 1070,
+      "gen_ai.usage.total_cache_read_input_tokens": 1408
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "31e1da5fd3184047",
+        "started_at": 1795907466.76647,
+        "ended_at": 1795907468.759115,
+        "duration_ms": 1992.6,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1301,
+          "gen_ai.usage.output_tokens": 147,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "970c13830d594204",
+        "started_at": 1795907468.759149,
+        "ended_at": 1795907468.7598174,
+        "duration_ms": 0.7,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0010",
+              "name": "Jonas Weber",
+              "tier": "tier3"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1011",
+                "customer_id": "CUS-0010",
+                "currency": "GBP",
+                "balance": 61200.0,
+                "tier": "tier3",
+                "holder": "Jonas Weber"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "bbbbb73e9f654458",
+        "started_at": 1795907468.759857,
+        "ended_at": 1795907470.069611,
+        "duration_ms": 1309.8,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1405,
+          "gen_ai.usage.output_tokens": 42,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 0
+        },
+        "children": []
+      },
+      {
+        "name": "tool.quote_fx",
+        "span_id": "b7a4aff89f31497f",
+        "started_at": 1795907470.0696468,
+        "ended_at": 1795907470.070046,
+        "duration_ms": 0.4,
+        "attributes": {
+          "tool.name": "quote_fx",
+          "tool.arguments": {
+            "customer_id": "CUS-0010",
+            "amount": 5000,
+            "from_currency": "GBP",
+            "to_currency": "EUR"
+          },
+          "tool.result": {
+            "from_currency": "GBP",
+            "to_currency": "EUR",
+            "amount": 5000,
+            "mid_rate": 1.17,
+            "tier": "tier3",
+            "spread_pct": 0.5,
+            "allowance_total_eur": 5000,
+            "allowance_used_before_eur": 15000.0,
+            "allowance_applied": false,
+            "gross_amount": 5850.0,
+            "spread_amount": 29.25,
+            "final_amount": 5820.75
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "4820c4d447c448fd",
+        "started_at": 1795907470.0700812,
+        "ended_at": 1795907478.8112638,
+        "duration_ms": 8741.2,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1560,
+          "gen_ai.usage.output_tokens": 881,
+          "gen_ai.usage.cache_read_input_tokens": 1408,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 704
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "6695b35356e32d5572f92943d9d4def779c32d9833df48f60b5a3ad04b34f16d",
+    "omitted": "LLM prompts/messages and unrelated span attributes; original retained locally in ignored .task/raw-builds"
+  }
+}

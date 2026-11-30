@@ -1,0 +1,240 @@
+{
+  "scope": "B2-B6 collection only; B1 reused from paid L13, future CI/triage/heal not yet run",
+  "paid_chat_calls": 5,
+  "llm_calls": 17,
+  "standard_tariff_usd": 0.01496165,
+  "billing_reconciled": false,
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "checked_on": "2026-11-30",
+  "gpt_5_mini_per_million": {
+    "input": 0.25,
+    "cached_input": 0.025,
+    "output": 2
+  },
+  "future_gpt_4_1_mini_per_million": {
+    "input": 0.4,
+    "cached_input": 0.1,
+    "output": 1.6
+  },
+  "rows": [
+    {
+      "build_id": "B2",
+      "chat_calls": 2,
+      "llm_calls": 8,
+      "standard_tariff_usd": 0.007254699999999999
+    },
+    {
+      "build_id": "B3",
+      "chat_calls": 1,
+      "llm_calls": 3,
+      "standard_tariff_usd": 0.00393555
+    },
+    {
+      "build_id": "B4",
+      "chat_calls": 1,
+      "llm_calls": 4,
+      "standard_tariff_usd": 0.00195335
+    },
+    {
+      "build_id": "B5",
+      "chat_calls": 1,
+      "llm_calls": 2,
+      "standard_tariff_usd": 0.0018180499999999999
+    },
+    {
+      "build_id": "B6",
+      "chat_calls": 0,
+      "llm_calls": 0,
+      "standard_tariff_usd": 0
+    }
+  ],
+  "usage_spans": [
+    {
+      "build_id": "B2",
+      "case_id": "DIS-007",
+      "request_id": "ed972081abc241b7",
+      "span_id": "656bb116f6f047ce",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1293,
+      "cached_input_tokens": 0,
+      "output_tokens": 216,
+      "standard_tariff_usd": 0.00075525
+    },
+    {
+      "build_id": "B2",
+      "case_id": "DIS-007",
+      "request_id": "ed972081abc241b7",
+      "span_id": "2fe3f52bad1c48e7",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1404,
+      "cached_input_tokens": 1152,
+      "output_tokens": 166,
+      "standard_tariff_usd": 0.0004238
+    },
+    {
+      "build_id": "B2",
+      "case_id": "DIS-007",
+      "request_id": "ed972081abc241b7",
+      "span_id": "0b32aee0315044df",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1538,
+      "cached_input_tokens": 1280,
+      "output_tokens": 810,
+      "standard_tariff_usd": 0.0017165
+    },
+    {
+      "build_id": "B2",
+      "case_id": "JNT-026",
+      "request_id": "0c0d60aea4ba4cc2",
+      "span_id": "ef61eb81fde9431b",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1302,
+      "cached_input_tokens": 0,
+      "output_tokens": 851,
+      "standard_tariff_usd": 0.0020275
+    },
+    {
+      "build_id": "B2",
+      "case_id": "JNT-026",
+      "request_id": "0c0d60aea4ba4cc2",
+      "span_id": "a32a34c8c44c4850",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1408,
+      "cached_input_tokens": 1152,
+      "output_tokens": 294,
+      "standard_tariff_usd": 0.0006808
+    },
+    {
+      "build_id": "B2",
+      "case_id": "JNT-026",
+      "request_id": "0c0d60aea4ba4cc2",
+      "span_id": "9a98c67a17fe42cf",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1542,
+      "cached_input_tokens": 1280,
+      "output_tokens": 419,
+      "standard_tariff_usd": 0.0009355
+    },
+    {
+      "build_id": "B2",
+      "case_id": "JNT-026",
+      "request_id": "0c0d60aea4ba4cc2",
+      "span_id": "d25a3f8f48f04b7f",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1597,
+      "cached_input_tokens": 1408,
+      "output_tokens": 47,
+      "standard_tariff_usd": 0.00017644999999999998
+    },
+    {
+      "build_id": "B2",
+      "case_id": "JNT-026",
+      "request_id": "0c0d60aea4ba4cc2",
+      "span_id": "483db261afad4e17",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1674,
+      "cached_input_tokens": 1536,
+      "output_tokens": 233,
+      "standard_tariff_usd": 0.0005388999999999999
+    },
+    {
+      "build_id": "B3",
+      "case_id": "FX-002",
+      "request_id": "5fad9b8088194775",
+      "span_id": "618dfa6e0ca84ea1",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1301,
+      "cached_input_tokens": 0,
+      "output_tokens": 88,
+      "standard_tariff_usd": 0.00050125
+    },
+    {
+      "build_id": "B3",
+      "case_id": "FX-002",
+      "request_id": "5fad9b8088194775",
+      "span_id": "b77393dc29ac4d73",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1468,
+      "cached_input_tokens": 1152,
+      "output_tokens": 42,
+      "standard_tariff_usd": 0.0001918
+    },
+    {
+      "build_id": "B3",
+      "case_id": "FX-002",
+      "request_id": "5fad9b8088194775",
+      "span_id": "fdb578fb77de4c7d",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1626,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1562,
+      "standard_tariff_usd": 0.0032425
+    },
+    {
+      "build_id": "B4",
+      "case_id": "LIM-003",
+      "request_id": "b021edfe7fe347a6",
+      "span_id": "da32952b92314a27",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1295,
+      "cached_input_tokens": 0,
+      "output_tokens": 27,
+      "standard_tariff_usd": 0.00037775
+    },
+    {
+      "build_id": "B4",
+      "case_id": "LIM-003",
+      "request_id": "b021edfe7fe347a6",
+      "span_id": "5a51e99f46d04edc",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1346,
+      "cached_input_tokens": 1152,
+      "output_tokens": 19,
+      "standard_tariff_usd": 0.0001153
+    },
+    {
+      "build_id": "B4",
+      "case_id": "LIM-003",
+      "request_id": "b021edfe7fe347a6",
+      "span_id": "b64c767c74124bcc",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1450,
+      "cached_input_tokens": 1152,
+      "output_tokens": 27,
+      "standard_tariff_usd": 0.0001573
+    },
+    {
+      "build_id": "B4",
+      "case_id": "LIM-003",
+      "request_id": "b021edfe7fe347a6",
+      "span_id": "9cc5643b3a45464a",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1572,
+      "cached_input_tokens": 1280,
+      "output_tokens": 599,
+      "standard_tariff_usd": 0.001303
+    },
+    {
+      "build_id": "B5",
+      "case_id": "RET-107",
+      "request_id": "35d550e017d442f4",
+      "span_id": "bbaf1a35e0264e4d",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1300,
+      "cached_input_tokens": 0,
+      "output_tokens": 40,
+      "standard_tariff_usd": 0.000405
+    },
+    {
+      "build_id": "B5",
+      "case_id": "RET-107",
+      "request_id": "35d550e017d442f4",
+      "span_id": "fe39b78a38a54194",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1753,
+      "cached_input_tokens": 1152,
+      "output_tokens": 617,
+      "standard_tariff_usd": 0.00141305
+    }
+  ]
+}

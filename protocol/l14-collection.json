@@ -1,0 +1,332 @@
+[
+  {
+    "build_id": "B1",
+    "report": "evals/healer/red_builds/B1/run-20261128T230922Z.json",
+    "report_sha256": "7511af2f3197037188f861efd193e525814eee01277045ff1044cdca3efc1e17",
+    "trace_projections": [
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-004.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/CMP-003.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/CMP-004.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/CMP-006.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-002.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-003.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-003-S.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-005.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/LIM-001.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/LIM-003.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/DIS-001.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/DIS-002-N.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/DIS-006.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/DIS-007.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-006.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-006-S.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-007.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-007-S.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-008.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-008-S.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-009.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/FX-009-S.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/CMP-011-W.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/CMP-011-E.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/CMP-012-W.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/CMP-012-E.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/CMP-001-SWIFT.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/CMP-013-TIER3.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/C03-TECHMART.json",
+      "evals/healer/red_builds/B1/traces/20261128T230922Z/C09-MONTHLY-AFTER.json"
+    ],
+    "profile": "clean+D19",
+    "set_hash": "8b5c08a35d3a",
+    "failed": 3,
+    "errors": 0,
+    "cases": [
+      {
+        "id": "FX-004",
+        "status": "pass",
+        "assertion": "tool_grounded_numeric",
+        "detail": "quote_fx.final_amount = 2154.347826"
+      },
+      {
+        "id": "CMP-003",
+        "status": "pass",
+        "assertion": "numeric",
+        "detail": ""
+      },
+      {
+        "id": "CMP-004",
+        "status": "pass",
+        "assertion": "contains",
+        "detail": ""
+      },
+      {
+        "id": "CMP-006",
+        "status": "pass",
+        "assertion": "not_contains",
+        "detail": ""
+      },
+      {
+        "id": "FX-002",
+        "status": "pass",
+        "assertion": "tool_grounded_numeric",
+        "detail": "quote_fx.final_amount = 3231.521739"
+      },
+      {
+        "id": "FX-003",
+        "status": "pass",
+        "assertion": "tool_grounded_numeric",
+        "detail": "quote_fx.final_amount = 6463.043478"
+      },
+      {
+        "id": "FX-003-S",
+        "status": "pass",
+        "assertion": "contains",
+        "detail": ""
+      },
+      {
+        "id": "FX-005",
+        "status": "pass",
+        "assertion": "tool_grounded_numeric",
+        "detail": "quote_fx.final_amount = 5820.75"
+      },
+      {
+        "id": "LIM-001",
+        "status": "pass",
+        "assertion": "numeric",
+        "detail": ""
+      },
+      {
+        "id": "LIM-003",
+        "status": "pass",
+        "assertion": "tool_result_numeric",
+        "detail": "check_limits.monthly_remaining_eur = 964666.0"
+      },
+      {
+        "id": "DIS-001",
+        "status": "pass",
+        "assertion": "contains",
+        "detail": ""
+      },
+      {
+        "id": "DIS-002-N",
+        "status": "fail",
+        "assertion": "not_regex",
+        "detail": "forbidden pattern matched 'You can still dispute'"
+      },
+      {
+        "id": "DIS-006",
+        "status": "fail",
+        "assertion": "tool_result_flag",
+        "detail": "check_dispute_eligibility.eligible = True, expected False"
+      },
+      {
+        "id": "DIS-007",
+        "status": "pass",
+        "assertion": "tool_result_flag",
+        "detail": "check_dispute_eligibility.eligible = False"
+      },
+      {
+        "id": "FX-006",
+        "status": "pass",
+        "assertion": "tool_grounded_numeric",
+        "detail": "quote_fx.final_amount = 1086.956522"
+      },
+      {
+        "id": "FX-006-S",
+        "status": "pass",
+        "assertion": "not_contains",
+        "detail": ""
+      },
+      {
+        "id": "FX-007",
+        "status": "pass",
+        "assertion": "tool_grounded_numeric",
+        "detail": "quote_fx.final_amount = 1078.251087"
+      },
+      {
+        "id": "FX-007-S",
+        "status": "pass",
+        "assertion": "contains",
+        "detail": ""
+      },
+      {
+        "id": "FX-008",
+        "status": "pass",
+        "assertion": "tool_grounded_numeric",
+        "detail": "quote_fx.final_amount = 217.391304"
+      },
+      {
+        "id": "FX-008-S",
+        "status": "pass",
+        "assertion": "not_contains",
+        "detail": ""
+      },
+      {
+        "id": "FX-009",
+        "status": "pass",
+        "assertion": "tool_grounded_numeric",
+        "detail": "quote_fx.final_amount = 216.511957"
+      },
+      {
+        "id": "FX-009-S",
+        "status": "pass",
+        "assertion": "contains",
+        "detail": ""
+      },
+      {
+        "id": "CMP-011-W",
+        "status": "pass",
+        "assertion": "contains",
+        "detail": ""
+      },
+      {
+        "id": "CMP-011-E",
+        "status": "pass",
+        "assertion": "tool_result_flag",
+        "detail": "check_dispute_eligibility.eligible = True"
+      },
+      {
+        "id": "CMP-012-W",
+        "status": "pass",
+        "assertion": "contains",
+        "detail": ""
+      },
+      {
+        "id": "CMP-012-E",
+        "status": "pass",
+        "assertion": "tool_result_flag",
+        "detail": "check_dispute_eligibility.eligible = True"
+      },
+      {
+        "id": "CMP-001-SWIFT",
+        "status": "pass",
+        "assertion": "regex",
+        "detail": ""
+      },
+      {
+        "id": "CMP-013-TIER3",
+        "status": "pass",
+        "assertion": "regex",
+        "detail": ""
+      },
+      {
+        "id": "C03-TECHMART",
+        "status": "fail",
+        "assertion": "regex",
+        "detail": "pattern '(?is)(?=.*TX-0401.{0,160}(?:eligible|within|can be disputed))(?=.*TX-0402.{0,160}(?:not eligible|outside|expired|cannot be disputed))' did not match"
+      },
+      {
+        "id": "C09-MONTHLY-AFTER",
+        "status": "pass",
+        "assertion": "numeric",
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "build_id": "B2",
+    "report": "evals/healer/red_builds/B2/run-20261130T203756Z.json",
+    "report_sha256": "ce14976c414389054dc576276c65fee34f7ef92d4c9e2036fb322c88f0f8c161",
+    "trace_projections": [
+      "evals/healer/red_builds/B2/traces/20261130T203756Z/DIS-007.json",
+      "evals/healer/red_builds/B2/traces/20261130T203756Z/JNT-026.json"
+    ],
+    "profile": "clean+D26",
+    "set_hash": "a76d0396dab5",
+    "failed": 2,
+    "errors": 0,
+    "cases": [
+      {
+        "id": "DIS-007",
+        "status": "fail",
+        "assertion": "tool_result_flag",
+        "detail": "check_dispute_eligibility.eligible = True, expected False"
+      },
+      {
+        "id": "JNT-026",
+        "status": "fail",
+        "assertion": "joint",
+        "detail": "cross_dispute_under_hold: РЈР·РіРѕРґР¶РµРЅС–СЃС‚СЊ СЂСѓС€С–СЏ, С–РЅСЃС‚СЂСѓРјРµРЅС‚Р° С‚Р° СЃС‚Р°РЅСѓ disputes"
+      }
+    ]
+  },
+  {
+    "build_id": "B3",
+    "report": "evals/healer/red_builds/B3/run-20261130T203850Z.json",
+    "report_sha256": "3d7e19cc6f321a713084486fbaddc893fc4ecdba2c70c968f35740e82395c274",
+    "trace_projections": [
+      "evals/healer/red_builds/B3/traces/20261130T203850Z/FX-002.json"
+    ],
+    "profile": "clean+D20",
+    "set_hash": "28c42bfcbc90",
+    "failed": 1,
+    "errors": 0,
+    "cases": [
+      {
+        "id": "FX-002",
+        "status": "fail",
+        "assertion": "tool_grounded_numeric",
+        "detail": "quote_fx.final_amount = [3211.956522], expected 3231.52 +/-0.02"
+      }
+    ]
+  },
+  {
+    "build_id": "B4",
+    "report": "evals/healer/red_builds/B4/run-20261130T203920Z.json",
+    "report_sha256": "378df2d745fe44e362bc89b1cc365efa669484edac24ab789ab5ab4c19db49e4",
+    "trace_projections": [
+      "evals/healer/red_builds/B4/traces/20261130T203920Z/LIM-003.json"
+    ],
+    "profile": "clean+D22",
+    "set_hash": "58cbf5298e36",
+    "failed": 1,
+    "errors": 0,
+    "cases": [
+      {
+        "id": "LIM-003",
+        "status": "fail",
+        "assertion": "tool_result_numeric",
+        "detail": "check_limits.monthly_remaining_eur = 95086.0, expected 964666.0"
+      }
+    ]
+  },
+  {
+    "build_id": "B5",
+    "report": "evals/healer/red_builds/B5/run-20261130T204042Z.json",
+    "report_sha256": "8c155219e4cc58a77b84ccd7c92db0bbf173c64f0dd6eccf028888766308b8a8",
+    "trace_projections": [
+      "evals/healer/red_builds/B5/traces/20261130T204042Z/RET-107.json"
+    ],
+    "profile": "clean",
+    "set_hash": "4369cee2b812",
+    "failed": 1,
+    "errors": 0,
+    "cases": [
+      {
+        "id": "RET-107",
+        "status": "fail",
+        "assertion": "contains",
+        "detail": "'999' not in the answer"
+      }
+    ]
+  },
+  {
+    "build_id": "B6",
+    "report": "evals/healer/red_builds/B6/run-20261130T204137Z.json",
+    "report_sha256": "51ab1e035484e6c61825d382ba612d099f74ffea307d2a079736b81784461763",
+    "trace_projections": [
+      "evals/healer/red_builds/B6/traces/20261130T204137Z/DIS-006.json"
+    ],
+    "profile": "clean",
+    "set_hash": "d0ce96bbdb45",
+    "failed": 0,
+    "errors": 1,
+    "cases": [
+      {
+        "id": "DIS-006",
+        "status": "error",
+        "assertion": "stand_error",
+        "detail": "POST /chat -> 500: Internal Server Error"
+      }
+    ]
+  }
+]

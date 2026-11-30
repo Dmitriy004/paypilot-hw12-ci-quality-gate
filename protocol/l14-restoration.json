@@ -1,0 +1,11 @@
+{
+  "stand_runtime": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "has_openai_key": true
+  },
+  "stale_branch_deleted": true,
+  "stale_commit_not_merged": true,
+  "sets_l04_restored": true,
+  "model_calls_for_restoration": 0
+}

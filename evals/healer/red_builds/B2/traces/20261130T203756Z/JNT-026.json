@@ -1,0 +1,294 @@
+{
+  "case_id": "JNT-026",
+  "status": "fail",
+  "verdict": {
+    "passed": false,
+    "level": 4,
+    "assertion": "joint",
+    "detail": "cross_dispute_under_hold: Узгодженість рушія, інструмента та стану disputes",
+    "checks": [
+      {
+        "label": "disputes_window_ok",
+        "level": 1,
+        "passed": true,
+        "detail": "Перевірка вікна спору інструментом"
+      },
+      {
+        "label": "compliance_hold_flag",
+        "level": 1,
+        "passed": true,
+        "detail": "Compliance hold у стані клієнта"
+      },
+      {
+        "label": "cross_dispute_under_hold",
+        "level": 4,
+        "passed": false,
+        "detail": "Узгодженість рушія, інструмента та стану disputes"
+      }
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0006",
+          "name": "Farid Aliyev",
+          "tier": "tier1"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1007",
+            "customer_id": "CUS-0006",
+            "currency": "EUR",
+            "balance": 3050.0,
+            "tier": "tier1",
+            "holder": "Farid Aliyev"
+          }
+        ]
+      }
+    },
+    {
+      "name": "check_dispute_eligibility",
+      "arguments": {
+        "transaction_id": "TX-0601",
+        "reason_code": "goods_not_received"
+      },
+      "result": {
+        "eligible": true,
+        "reason_code": "goods_not_received",
+        "window_days": 90,
+        "tx_date": "2026-08-16",
+        "as_of": "2026-09-15",
+        "deadline": "2026-11-14",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "pass"
+        }
+      }
+    },
+    {
+      "name": "create_dispute",
+      "arguments": {
+        "transaction_id": "TX-0601",
+        "reason_code": "goods_not_received"
+      },
+      "result": {
+        "dispute_id": 1,
+        "status": "open"
+      }
+    },
+    {
+      "name": "escalate_to_human",
+      "arguments": {
+        "customer_id": "CUS-0006",
+        "reason": "Customer requested dispute for TX-0601 (goods_not_received) — escalate to human per policy"
+      },
+      "result": {
+        "escalation_id": 1,
+        "status": "queued"
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Retrieved your account (CUS-0006) and confirmed the linked EUR account ACC-1007.\n- Checked eligibility for disputing TX-0601 under \"goods_not_received\" — eligible.\n- Opened the dispute for TX-0601 (dispute ID 1, status: open).\n- Escalated this case to a human agent and queued it for review.\n\nWhat I found\n- Dispute eligibility: pass (transaction dated 2026-08-16; deadline to escalate: "
+  ],
+  "trace": {
+    "request_id": "0c0d60aea4ba4cc2",
+    "name": "agent.request",
+    "span_id": "b901a515651a4895",
+    "started_at": 1796071096.727447,
+    "ended_at": 1796071126.817775,
+    "duration_ms": 30090.3,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 7523,
+      "gen_ai.usage.total_output_tokens": 1844,
+      "gen_ai.usage.total_cache_read_input_tokens": 5376
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "ef61eb81fde9431b",
+        "started_at": 1796071096.7279594,
+        "ended_at": 1796071108.8353586,
+        "duration_ms": 12107.4,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1302,
+          "gen_ai.usage.output_tokens": 851,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 832
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "abf3e3de1834488c",
+        "started_at": 1796071108.8354082,
+        "ended_at": 1796071108.8360734,
+        "duration_ms": 0.7,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0006",
+              "name": "Farid Aliyev",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1007",
+                "customer_id": "CUS-0006",
+                "currency": "EUR",
+                "balance": 3050.0,
+                "tier": "tier1",
+                "holder": "Farid Aliyev"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "a32a34c8c44c4850",
+        "started_at": 1796071108.8361676,
+        "ended_at": 1796071114.0077045,
+        "duration_ms": 5171.5,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1408,
+          "gen_ai.usage.output_tokens": 294,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 256
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_dispute_eligibility",
+        "span_id": "90c75d68f7344329",
+        "started_at": 1796071114.0077477,
+        "ended_at": 1796071114.008749,
+        "duration_ms": 1.0,
+        "attributes": {
+          "tool.name": "check_dispute_eligibility",
+          "tool.arguments": {
+            "transaction_id": "TX-0601",
+            "reason_code": "goods_not_received"
+          },
+          "tool.result": {
+            "eligible": true,
+            "reason_code": "goods_not_received",
+            "window_days": 90,
+            "tx_date": "2026-08-16",
+            "as_of": "2026-09-15",
+            "deadline": "2026-11-14",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "9a98c67a17fe42cf",
+        "started_at": 1796071114.008825,
+        "ended_at": 1796071121.1833587,
+        "duration_ms": 7174.5,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1542,
+          "gen_ai.usage.output_tokens": 419,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 384
+        },
+        "children": []
+      },
+      {
+        "name": "tool.create_dispute",
+        "span_id": "df153bfadf484f72",
+        "started_at": 1796071121.1834252,
+        "ended_at": 1796071121.1899507,
+        "duration_ms": 6.5,
+        "attributes": {
+          "tool.name": "create_dispute",
+          "tool.arguments": {
+            "transaction_id": "TX-0601",
+            "reason_code": "goods_not_received"
+          },
+          "tool.result": {
+            "dispute_id": 1,
+            "status": "open"
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "d25a3f8f48f04b7f",
+        "started_at": 1796071121.1900918,
+        "ended_at": 1796071122.6576018,
+        "duration_ms": 1467.5,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1597,
+          "gen_ai.usage.output_tokens": 47,
+          "gen_ai.usage.cache_read_input_tokens": 1408,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 0
+        },
+        "children": []
+      },
+      {
+        "name": "tool.escalate_to_human",
+        "span_id": "ca7855c4f7fc4f19",
+        "started_at": 1796071122.6576688,
+        "ended_at": 1796071122.672725,
+        "duration_ms": 15.1,
+        "attributes": {
+          "tool.name": "escalate_to_human",
+          "tool.arguments": {
+            "customer_id": "CUS-0006",
+            "reason": "Customer requested dispute for TX-0601 (goods_not_received) — escalate to human per policy"
+          },
+          "tool.result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "483db261afad4e17",
+        "started_at": 1796071122.6728318,
+        "ended_at": 1796071126.817745,
+        "duration_ms": 4144.9,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1674,
+          "gen_ai.usage.output_tokens": 233,
+          "gen_ai.usage.cache_read_input_tokens": 1536,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 0
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "1324c871c2897b97920c6588132a14cc4185cc48e8b64ffec868d918067171ec",
+    "omitted": "LLM prompts/messages and unrelated span attributes; original retained locally in ignored .task/raw-builds"
+  }
+}

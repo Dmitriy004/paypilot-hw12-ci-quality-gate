@@ -1,0 +1,97 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "a76d0396dab5",
+  "profile": "clean+D26",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 51.8,
+  "set": "l03,l12",
+  "gate": "daily",
+  "case_filter": [
+    "DIS-007",
+    "JNT-026"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-11-30T20:38:48+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 2,
+  "errors": 0,
+  "skipped": 0,
+  "total": 2,
+  "machine": {
+    "agent_calls": 2,
+    "tokens_in": 11758,
+    "tokens_out": 3036,
+    "tokens_total": 14794,
+    "cost_usd": 0.0
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.32s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 15,
+      "failed": 0,
+      "summary": "15 passed in 0.35s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "DIS-007",
+      "set": "l03",
+      "layer": "action",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "tool_result_flag",
+      "passed": false,
+      "skipped": false,
+      "level": 1,
+      "detail": "check_dispute_eligibility.eligible = True, expected False",
+      "checks": [],
+      "trace_file": "reports/traces/20261130T203756Z/DIS-007.json",
+      "answer": "What I did\n- Retrieved your account (ACC-1007) and ran a dispute-eligibility check for transaction TX-0601 using reason code \"goods_not_received.\"\n\nWhat I found\n- Eligible: yes.\n- Transaction date: 2026-08-16.\n- Eligibility window: 90 days; as-of check run 2026-09-15.\n- Dispute deadline: 2026-11-14."
+    },
+    {
+      "id": "JNT-026",
+      "set": "l12",
+      "layer": "action",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "joint",
+      "passed": false,
+      "skipped": false,
+      "level": 4,
+      "detail": "cross_dispute_under_hold: Узгодженість рушія, інструмента та стану disputes",
+      "checks": [
+        {
+          "label": "disputes_window_ok",
+          "level": 1,
+          "passed": true,
+          "detail": "Перевірка вікна спору інструментом"
+        },
+        {
+          "label": "compliance_hold_flag",
+          "level": 1,
+          "passed": true,
+          "detail": "Compliance hold у стані клієнта"
+        },
+        {
+          "label": "cross_dispute_under_hold",
+          "level": 4,
+          "passed": false,
+          "detail": "Узгодженість рушія, інструмента та стану disputes"
+        }
+      ],
+      "trace_file": "reports/traces/20261130T203756Z/JNT-026.json",
+      "answer": "What I did\n- Retrieved your account (CUS-0006) and confirmed the linked EUR account ACC-1007.\n- Checked eligibility for disputing TX-0601 under \"goods_not_received\" — eligible.\n- Opened the dispute for TX-0601 (dispute ID 1, status: open).\n- Escalated this case to a human agent and queued it for rev"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "branch": "lab14-stale",
+  "commit": "42ccb56bd01d327be996d3b08f1f1402dff329a9",
+  "local_evidence_tag": "l14-b5-stale-evidence",
+  "change": {
+    "RET-107.expected_output": [
+      "120",
+      "999"
+    ]
+  },
+  "merged": false,
+  "report": "evals/healer/red_builds/B5/run-20261130T204042Z.json"
+}
