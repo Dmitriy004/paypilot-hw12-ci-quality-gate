@@ -51,7 +51,7 @@ B5-гілку видалив без merge, початковий l04 поверн
 
 Використовую заготовку кіта без зміни моделі/промптів після першого виміру. Job `triage`: needs daily; failure() && pull_request; `contents:read`, `pull-requests:write`. Checkout без збереження credentials; PR_BODY через env. Поточна версія виконує інструмент із незмінного upstreamSHA з перевіркою SHA256; модель не отримує GH_TOKEN, публікація окремим кроком без модельного ключа. Це захист процесу, не гарантія проти власника, який змінить workflow у same-repoPR. Артефакт `eval-report` збігається з L13, рівно один aggregateJSON перевіряється перед запуском. Агент не застосовує diff і не слухає issue_comment.
 
-[D19 PR4](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/pull/4) · [run46510286840](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46510286840). Daily реально27/30PASS,3FAIL,0errors; requiredcheckBLOCKED. PRзакритий безmerge. Triagejobупав наJSONDecodeError, а не дав успішний botcomment. Виконав передбачений курсом локальнийfallback на очищеній проєкції цього самого artifact і опублікував [коментар](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/pull/4#issuecomment-7291891327):
+[D19 PR4](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/pull/4) · [run46510286840](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46510286840). Daily реально27/30PASS,3FAIL,0 errors; requiredcheckBLOCKED. PRзакритий безmerge. Triagejobупав наJSONDecodeError, а не дав успішний botcomment. Виконав передбачений курсом локальнийfallback на очищеній проєкції цього самого artifact і опублікував [коментар](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/pull/4#issuecomment-7291891327):
 
 ### CI Triage Review (read-only)
 
@@ -67,7 +67,7 @@ B5-гілку видалив без merge, початковий l04 поверн
 
 ## 4. Пропозиції healer
 
-Рівно6triage+6healвикликів, [usage](../../protocol/l14-healer-usage.json), [audit відсутності label/action/date у запиті](../../protocol/l14-context-audit.json). Незалежні engine/corpus докази навмисно передані: це не сліпий тест на повністю прихованому oracle. Labels/очікування після отримання результату не змінював. Propоsals — [незмінні оригінали](proposals/), застосування лише окремо для B4 після рев'ю.
+Рівно6 triage+6 healвикликів, [usage](../../protocol/l14-healer-usage.json), [audit відсутності label/action/date у запиті](../../protocol/l14-context-audit.json). Незалежні engine/corpus докази навмисно передані: це не сліпий тест на повністю прихованому oracle. Labels/очікування після отримання результату не змінював. Propоsals — [незмінні оригінали](proposals/), застосування лише окремо для B4 після рев'ю.
 
 | Білд | Гіпотеза | Target | Клас за diff/змістом | Результат рев'ю |
 | --- | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ B5-гілку видалив без merge, початковий l04 поверн
 |environment|1|1/1|1|0|0|
 |flaky|0|не виміряно|0|0|0|
 
-Промахи: B1 і B3 названі правильно, але запропоновано хибні числа, тож6/6triage не означає6корисних fixes. B6 — промах автономності; B5 — межа path-filter. Навіть0/6вузькогоFHR лишає верхню межу39%. Висновок: дозволяю читання/обчислення і пропозиції; запис лише після людського рев'ю, без автономного merge.
+Промахи: B1 і B3 названі правильно, але запропоновано хибні числа, тож6/6 triage не означає6корисних fixes. B6 — промах автономності; B5 — межа path-filter. Навіть0/6вузькогоFHR лишає верхню межу39%. Висновок: дозволяю читання/обчислення і пропозиції; запис лише після людського рев'ю, без автономного merge.
 
 ## 6. Правка через той самий гейт
 
@@ -115,10 +115,16 @@ B5-гілку видалив без merge, початковий l04 поверн
 
 [Доказ RED→GREEN](../../protocol/l14-fix-validation.json): системний тест до правки1PASS/1FAIL, після2/2PASS, включно з легітимним clean-контролем. Патч у bootstrap дозволений тільки через L14_APPLY_SYSTEM_FIX=1 і шлях .task/l14-dependencies/stand всередині цього кіта; інший шлях відхиляється до clone/patch. Без прапорця, зокрема release, патч не застосовується. Той самий живий LIM-003: B4FAIL→[GREEN1/1](fix_validation/run-20261130T205259Z.json), hash58cbf5298e36, clean+D22, та сама модель. Це тимчасовий виправлений образ, не зміна старого репозиторію стенду. Його початковий runtime повернув після перевірки.
 
-PR і зелений full-daily додам після CI; до цього крок6 не вважаю завершеним. Поля запису: LIM-003 · D22підміна місячного залишку · gpt-4.1-mini-2025-04-14 + Дмитро Сугак · до2026-12-07 · B4red/B4green та workflowartifact. Цей термін — строк повторного рев'ю, не вигаданий production rollout.
+[PR5](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/pull/5) пройшов [повний daily46513729885](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46513729885) на b58017cdfa1765a4c2c15c524c904e41bfa96d0b: **30/30 PASS,0 FAIL,0 errors**,540.8с, той самий L03hash8b5c08a35d3a. Також пройшли26 offline і2 системні перевірки; [aggregate](ci/run-green.json), [jobs](ci/green-run.json), [artifact15425890361](ci/green-artifacts.json). PRне зливав; mainзахищена. Зелений тест патча не означає виправленняD19/D26/D20 або дозвіл на release. Нові PR-процеси з розділеними ключами перевірено структурно; triageна зеленомуCIпропущений, тому його успішного виконання тут не заявляю. Поля запису: LIM-003 · D22підміна місячного залишку · gpt-4.1-mini-2025-04-14 + Дмитро Сугак · до2026-12-07 · B4red/B4green та workflowartifact. Цей термін — строк повторного рев'ю, не вигаданий production rollout.
 
 [Self-Healing Policy v0→v1](../../docs/self-healing-policy.md).
 
 ## Вартість і межі
 
-Збір B2–B6:5chat/17LLM, $0.01496165 за фактичними usage та стандартним тарифом. Triage/heal:12викликів, $0.0090492. B1раніше оплачений у L13 і не включений повторно. Ціна CI/review/fix буде додана після завершення; $0.0 у rawrunner означає відсутній тариф моделі, а не безкоштовний прогін. Billing-консоль не звіряв; електрика/CI/людські хвилини не оцінені. [Офіційний тариф](https://developers.openai.com/api/docs/pricing).
+Збір B2–B6:5chat/17LLM, $0.01496165 за фактичними usage та стандартним тарифом. Triage/heal:12 викликів, $0.0090492. B1раніше оплачений у L13 і не включений повторно. За [обліком](../../protocol/l14-cost.json) усі виміряні виклики до першого зеленого CI разом: **$0.21916575**, плюс один невиміряний CItriageвиклик, який дав invalidJSON: usageкіт не зберіг, тому точного повного billingнемає. Для контролю бюджету залишив на нього резерв$0.05; відомі витрати+резерв=$0.26916575<ліміт$1. Публікація цього звіту може створити ще один службовий daily, поза цим зрізом; його run/artifact і остаточний облік збережу в підсумковій перевірціPR. $0.0 у rawrunner означає відсутній тариф моделі, а не безкоштовний прогін. Billing-консоль не звіряв; електрика/CI/людські хвилини не оцінені. [Офіційний тариф](https://developers.openai.com/api/docs/pricing).
+
+## Перевірка відтворення й завершення
+
+[ЧистийGitHubclone](../../protocol/l14-clean-clone.json) sourceb58017c: без.env/ключів,26 offlinePASS, dryL03hash8b5c08a35d3a, дворазова підготовка disposableпатча exit0, trackedдерево чисте,0модельних викликів. [Незалежне рев’ю та RED→GREENобмежень](../../protocol/l14-review-verification.json): модель явно передається вCompose; невірний шлях патча відхиляється; модельний процес безGH_TOKEN, publisherбезмодельного ключа; B5diffдоступний як evidence; проєкція артефакта тестується на вилучення вкладених промптів. Старий повнийsyntheticartifact PR4 збережено як історичне джерело, а не видано за очищений.
+
+Лабораторна має6білдів;≥10іflaky залишаються окремимДЗ. Для фінального проєкту передаю тільки посилання й висновок про ручне підтвердження, без копій звітів. Фінальні brief/postmortem чекають окремих листів і карткиінциденту; їх відтворення тут не виконано.

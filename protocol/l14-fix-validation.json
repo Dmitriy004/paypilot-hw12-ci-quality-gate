@@ -21,5 +21,20 @@
     }
   },
   "patch_applied_to_old_stand_checkout": false,
-  "public_ci": "pending"
+  "public_ci": {
+    "run_id": 46513729885,
+    "head": "b58017cdfa1765a4c2c15c524c904e41bfa96d0b",
+    "daily": "success",
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "elapsed_s": 540.8,
+    "set_hash": "8b5c08a35d3a",
+    "offline_tests": 26,
+    "system_controls": 2,
+    "artifact_id": 15425890361,
+    "url": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/runs/46513729885",
+    "pr": "https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/pull/5",
+    "merged": false
+  }
 }
