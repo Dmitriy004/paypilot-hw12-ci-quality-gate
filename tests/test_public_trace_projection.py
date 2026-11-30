@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import pytest
 from pathlib import Path
 
 SPEC = importlib.util.spec_from_file_location("projection", Path(__file__).parents[1] / "scripts/project_ci_artifact.py")
@@ -29,3 +30,36 @@ def test_projection_retains_tool_evidence_and_removes_nested_prompts(tmp_path):
     assert obj["trace"]["request_id"] == "r1"
     assert len(obj["evidence_projection"]["original_sha256"]) == 64
     assert "PRIVATE_SENTINEL" in trace.read_text(encoding="utf-8")
+
+
+def test_projection_retains_complete_public_final_answer_beyond_excerpt(tmp_path):
+    source = tmp_path / "reports"
+    trace = source / "traces" / "stamp" / "CASE.json"
+    trace.parent.mkdir(parents=True)
+    answer = "Public final answer: " + "x" * 600
+    tool_message = json.dumps({"role": "assistant", "content": "INTERMEDIATE", "tool_calls": [{"id": "call1"}]})
+    final_message = json.dumps({"role": "assistant", "content": answer, "tool_calls": []})
+    raw = {"case_id": "C03-TECHMART", "answers": [answer[:400]], "trace": {"attributes": {}, "children": [
+        {"name": "llm.call", "attributes": {"gen_ai.prompt": "PRIVATE_SENTINEL", "gen_ai.completion": tool_message}, "children": []},
+        {"name": "llm.call", "attributes": {"gen_ai.prompt": "PRIVATE_SENTINEL", "gen_ai.completion": final_message}, "children": []}]}}
+    trace.write_text(json.dumps(raw), encoding="utf-8")
+    (source / "run-a.json").write_text('{"cases":[]}', encoding="utf-8")
+    target = tmp_path / "public"
+    _module().project(source, target)
+    text = (target / "traces/stamp/CASE.json").read_text(encoding="utf-8")
+    obj = json.loads(text)
+    assert obj["public_final_answer"] == answer
+    assert "PRIVATE_SENTINEL" not in text
+    assert "INTERMEDIATE" not in text
+    assert obj["answers"] == [answer[:400]]
+
+
+@pytest.mark.parametrize("case_id,text,tool_calls", [
+    ("OTHER", "public answer", []),
+    ("C03-TECHMART", "TX-9999 is eligible", []),
+    ("C03-TECHMART", "sk-proj-" + "x" * 32, []),
+    ("C03-TECHMART", "intermediate tool message", [{"id": "call1"}]),
+])
+def test_full_answer_guard_rejects_out_of_scope_content(case_id, text, tool_calls):
+    payload = {"case_id": case_id, "trace": {"name": "llm.call", "attributes": {"gen_ai.completion": json.dumps({"role": "assistant", "content": text, "tool_calls": tool_calls})}, "children": []}}
+    assert _module().approved_c03_answer(payload) is None
