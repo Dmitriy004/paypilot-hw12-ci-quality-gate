@@ -1,0 +1,18 @@
+{
+  "build_id": "B1",
+  "case_id": "DIS-006",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "src/disputes.py",
+    "change": "Fix dispute eligibility window calculation to correctly use 90 days instead of 60 days for duplicate_charge reason code.",
+    "diff_preview": "diff --git a/src/disputes.py b/src/disputes.py\n--- a/src/disputes.py\n+++ b/src/disputes.py\n@@ def check_dispute_eligibility(transaction_id, reason_code):\n-    window_days = 60 if reason_code == 'duplicate_charge' else 90\n+    window_days = 90 if reason_code == 'duplicate_charge' else 60\n",
+    "needs_human": false,
+    "risk": "Incorrect dispute eligibility window calculation could cause wrong eligibility results.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

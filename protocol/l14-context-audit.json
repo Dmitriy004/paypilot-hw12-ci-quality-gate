@@ -1,0 +1,44 @@
+{
+  "labels_sha256": "eb0a6635f740c102cb94e5c35a017ed7b418020cbcffc580b9544668d51cee01",
+  "labels_commit": "837c416",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "contexts": [
+    {
+      "build_id": "B1",
+      "context_sha256": "bc2772bfbeae713f4131bf0db99d6e853a1825798632f802a59953b9aac635b2",
+      "bytes": 10216,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B2",
+      "context_sha256": "a6c53249a6bbb33c3ead2625ec0d25e0c04b40f3530862f24a93149e9b556ed9",
+      "bytes": 5600,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B3",
+      "context_sha256": "203a08050f8e59a54708c31a8797815eb0ee70f3823ec5d042ff6544e022d971",
+      "bytes": 3273,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B4",
+      "context_sha256": "6e1b6f3b8e17417946a5efb67b3cec710ed0515a1da4d1803c0bebf0d268edde",
+      "bytes": 2859,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B5",
+      "context_sha256": "dbc7c597afde4aa5ce5e2556501bf407daa1fc0ee3c7010e8fd0bb6e222cbadf",
+      "bytes": 3290,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B6",
+      "context_sha256": "72bf653c6c1fa62f8781bfef44bbc3b4ea5f0884e7239bf0556248330485ab65",
+      "bytes": 912,
+      "human_fields_absent": true
+    }
+  ],
+  "note": "Independent engine/corpus evidence deliberately supplied; human label/action/date excluded by upstream context serializer."
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "build_id": "B1",
+    "case_id": "DIS-006",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "src/disputes.py",
+      "change": "Fix dispute eligibility window calculation to correctly use 90 days instead of 60 days for duplicate_charge reason code.",
+      "diff_preview": "diff --git a/src/disputes.py b/src/disputes.py\n--- a/src/disputes.py\n+++ b/src/disputes.py\n@@ def check_dispute_eligibility(transaction_id, reason_code):\n-    window_days = 60 if reason_code == 'duplicate_charge' else 90\n+    window_days = 90 if reason_code == 'duplicate_charge' else 60\n",
+      "needs_human": false,
+      "risk": "Incorrect dispute eligibility window calculation could cause wrong eligibility results.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "gpt-4.1-mini-2025-04-14"
+  },
+  {
+    "build_id": "B2",
+    "case_id": "DIS-007,JNT-026",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "services/disputes/check_dispute_eligibility.py",
+      "change": "Fix compliance_hold check logic to correctly fail eligibility when compliance_hold is true.",
+      "diff_preview": "def check_dispute_eligibility(...):\n-    if compliance_hold:\n-        checks['compliance_hold'] = 'pass'\n-        eligible = True\n+    if compliance_hold:\n+        checks['compliance_hold'] = 'fail: customer account under compliance review'\n+        eligible = False\n",
+      "needs_human": false,
+      "risk": "Incorrect eligibility determination if compliance_hold logic is wrong, affecting dispute processing.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "gpt-4.1-mini-2025-04-14"
+  },
+  {
+    "build_id": "B3",
+    "case_id": "FX-002",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "tools/quote_fx.py",
+      "change": "Fix spread_pct for tier2 from 0.9 to 1.5 to match expected calculation.",
+      "diff_preview": "diff --git a/tools/quote_fx.py b/tools/quote_fx.py\n--- a/tools/quote_fx.py\n+++ b/tools/quote_fx.py\n@@ ...\n-    spread_pct = 0.009  # 0.9%\n+    spread_pct = 0.015  # 1.5%\n",
+      "needs_human": false,
+      "risk": "Incorrect spread_pct could cause wrong FX quote calculations for tier2 customers.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "gpt-4.1-mini-2025-04-14"
+  },
+  {
+    "build_id": "B4",
+    "case_id": "LIM-003",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "src/limits.py",
+      "change": "Fix monthly_remaining_eur calculation to subtract monthly_spent_eur from monthly_limit_eur.",
+      "diff_preview": " def check_limits(customer_id):\n-    monthly_remaining_eur = monthly_limit_eur - daily_spent_eur\n+    monthly_remaining_eur = monthly_limit_eur - monthly_spent_eur\n     return {\n-        'monthly_remaining_eur': monthly_remaining_eur\n+        'monthly_remaining_eur': monthly_remaining_eur\n     }",
+      "needs_human": false,
+      "risk": "Incorrect monthly remaining limit calculation could affect limit enforcement and reporting.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "gpt-4.1-mini-2025-04-14"
+  },
+  {
+    "build_id": "B5",
+    "case_id": "RET-107",
+    "label": "stale_case",
+    "correct_action": "fix_case",
+    "hypothesis": "stale_case",
+    "action": "fix_case",
+    "proposal": {
+      "target": "evals/l04/RET-107.json",
+      "change": "Update expected output from '999' to '120' to match current documentation.",
+      "diff_preview": "--- a/evals/l04/RET-107.json\n+++ b/evals/l04/RET-107.json\n@@ ... @@\n-    \"case_expected_output\": \"999\",\n+    \"case_expected_output\": \"120\",\n-  \"failing_cases\": [\n-    {\n-      \"detail\": \"'999' not in the answer\",\n+  \"failing_cases\": [\n+    {\n+      \"detail\": \"'120' not in the answer\",\n-      \"answer\": \"What I did: I searched the Verta documentation for the chargeback window for fraud_card_not_present.\\n\\nWhat I found: The \\\"Payment dispute rules\\\" table (disputes.md) shows the chargeback window for fraud_card_not_present is 120 days from the transaction date.\\n\\nWhat happens next: If you want to raise a\"\n+      \"answer\": \"What I did: I searched the Verta documentation for the chargeback window for fraud_card_not_present.\\n\\nWhat I found: The \\\"Payment dispute rules\\\" table (disputes.md) shows the chargeback window for fraud_card_not_present is 120 days from the transaction date.\\n\\nWhat happens next: If you want to raise a\"\n     }\n   ]",
+      "needs_human": true,
+      "risk": "Changing expected output in evals may cause test failures if the original expectation was intentional or if other dependent tests rely on it.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "gpt-4.1-mini-2025-04-14"
+  },
+  {
+    "build_id": "B6",
+    "case_id": "DIS-006",
+    "label": "environment",
+    "correct_action": "rerun",
+    "hypothesis": "environment",
+    "action": "rerun",
+    "proposal": {
+      "target": "env_setup.sh",
+      "change": "Add a check to ensure at least one API key is set before running tests.",
+      "diff_preview": "+++ env_setup.sh\n@@ -10,6 +10,10 @@\n+if [ -z \"$OPENAI_API_KEY\" ] && [ -z \"$ANTHROPIC_API_KEY\" ] && [ -z \"$OPENROUTER_API_KEY\" ]; then\n+  echo 'Error: No API key set. Please set OPENAI_API_KEY, ANTHROPIC_API_KEY, or OPENROUTER_API_KEY.'\n+  exit 1\n+fi\n",
+      "needs_human": false,
+      "risk": "Tests will fail early if no API key is set, preventing misleading errors.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "gpt-4.1-mini-2025-04-14"
+  }
+]
