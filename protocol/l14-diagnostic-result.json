@@ -1,0 +1,40 @@
+{
+  "run_id": 46519271795,
+  "source_head": "e977a27aaed8289aed07d1b6b1f0946c69b8e873",
+  "forecast_commit": "2361b20",
+  "forecast_count": 1,
+  "repetitions_executed": 1,
+  "stop_rule_observed": true,
+  "result": {
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "elapsed_s": 534.9,
+    "set_hash": "8b5c08a35d3a"
+  },
+  "C03_result": "PASS",
+  "C03_public_verbatim": "evals/healer/ci/C03-diagnostic-verbatim.txt",
+  "prior_fail_preserved": "evals/healer/ci/run-publication-failure.json",
+  "tool_flags": {
+    "TX-0401": true,
+    "TX-0402": false,
+    "window_days": 60
+  },
+  "same_behavioral_inputs": true,
+  "diagnostic_only_changes": [
+    "scripts/project_ci_artifact.py",
+    "tests/test_public_trace_projection.py"
+  ],
+  "offline_system_steps": {
+    "System regression and legitimate clean control (no model)": "success",
+    "Offline runner and artifact tests (no model)": "success"
+  },
+  "local_offline_test_count": 31,
+  "local_system_test_count": 2,
+  "raw_gh_log_text_available": false,
+  "not_a_flaky_fix": true,
+  "triage": "skipped after successful daily",
+  "main_merge": false,
+  "billing_reconciled": false,
+  "remaining_limitation": "onecaseinconsistency acrossunchangedconditions; fullfailedanswerunavailable, exactsemanticvsregexcauseunresolved; futurehumanlayerreviewneeded"
+}

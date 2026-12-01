@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15427551680,
+      "node_id": "MDg6QXJ0aWZhY3QxNTQyNzU1MTY4MA==",
+      "name": "eval-report",
+      "size_in_bytes": 57618,
+      "url": "https://api.github.com/repos/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/artifacts/15427551680",
+      "archive_download_url": "https://api.github.com/repos/Dmitriy004/paypilot-hw12-ci-quality-gate/actions/artifacts/15427551680/zip",
+      "expired": false,
+      "digest": "sha256:09ff08b32f1062e3a91c73aab599e7e3e5651cfbfc61ab8d82ba3f2bc77b4769",
+      "created_at": "2026-11-30T21:50:30Z",
+      "updated_at": "2026-11-30T21:50:30Z",
+      "expires_at": "2027-02-28T21:40:53Z",
+      "workflow_run": {
+        "id": 46519271795,
+        "repository_id": 1476061273,
+        "head_repository_id": 1476061273,
+        "head_branch": "codex/l14-self-healing",
+        "head_sha": "e977a27aaed8289aed07d1b6b1f0946c69b8e873"
+      }
+    }
+  ]
+}

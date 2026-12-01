@@ -1,5 +1,5 @@
 {
-  "scope": "All L14 usage through failed publicationCI46516022023; bounded diagnostic replication preregistered2361b20 not yet called. HistoricalB1excluded.",
+  "scope": "All authorized L14 modelruns through the single preregistered diagnostic46519271795; all threeCIruns and localcalls included; historicalB1notchargedagain; no furthermodelruns",
   "pricing_source": "https://developers.openai.com/api/docs/pricing",
   "checked_on": "2026-11-30",
   "rows": [
@@ -44,9 +44,15 @@
       "chat_calls": 30,
       "llm_calls": 99,
       "standard_tariff_usd": 0.10128179999999999
+    },
+    {
+      "phase": "CIboundeddiagnostic46519271795",
+      "chat_calls": 30,
+      "llm_calls": 100,
+      "standard_tariff_usd": 0.09342505
     }
   ],
-  "metered_standard_tariff_usd": 0.32044754999999997,
+  "metered_standard_tariff_usd": 0.4138726,
   "unmetered_calls": [
     {
       "phase": "initialCItriage failedJSON",
@@ -65,5 +71,7 @@
   ],
   "budget_usd": 1,
   "billing_reconciled": false,
-  "known_plus_unmetered_reserve_usd": 0.42044755
+  "known_plus_unmetered_reserve_usd": 0.5138726,
+  "metered_llm_calls": 420,
+  "unmetered_llm_calls": 2
 }

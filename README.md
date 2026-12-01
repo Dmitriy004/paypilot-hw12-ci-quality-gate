@@ -55,3 +55,5 @@ API-ключ агента зберігаю лише в Repository Secret `OPENAI
 
 [Звіт шести червоних білдів](evals/healer/heal_report.md) · [Self-Healing Policy](docs/self-healing-policy.md) · [Прогноз до збору](protocol/l14-forecast.md) · [Розмітка до першого прогону](evals/healer/red_builds.jsonl).
 Вихідні результати кіта L14 не використані; джерело інструмента3fb2574. Звіт розрізняє правильну гіпотезу, придатність diff і пропуски межі. Системний патч B4 застосовується лише до disposable daily-копії через L14_APPLY_SYSTEM_FIX=1; старий checkout стенду й release не змінюються.
+
+ПідсумокL14на01.12.2026: кодовийPR5=e977a27, останнійrequired daily46519271795зелений30/30, offline31/31локально; документацію зрезультатомповтору збережено вevidence-гілці безновогоPR. C03попереднійFAILзалишений; його нестабільність не оголошено виправленою. [Увесьрезультат](evals/healer/heal_report.md).
